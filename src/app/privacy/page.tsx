@@ -1,0 +1,160 @@
+"use client";
+
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Trash2, CheckCircle2 } from "lucide-react";
+import { getDictionary, resolveLocale } from "@/lib/i18n";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+
+function PrivacyContent() {
+  const searchParams = useSearchParams();
+  const locale = resolveLocale(searchParams.get("lang"));
+  const dict = getDictionary(locale);
+  const pp = dict.subpages.privacyPage;
+
+  const [email, setEmail] = useState("");
+  const [withdrawalCode, setWithdrawalCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [withdrawn, setWithdrawn] = useState(false);
+
+  const handleWithdraw = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+    setWithdrawn(false);
+    setLoading(true);
+    try {
+      const res = await fetch("/api/signatures/withdraw", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, withdrawalCode }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || dict.errors.withdrawFailed);
+        return;
+      }
+      setWithdrawn(true);
+      setEmail("");
+      setWithdrawalCode("");
+    } catch {
+      setError(dict.errors.networkError);
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#2b2a2e]">
+      <Navbar locale={locale} />
+
+      <main className="flex-1 py-14 sm:py-20">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-14">
+          <div className="space-y-3 border-b border-black/10 pb-8">
+            <h1 className="font-display font-extrabold text-3xl sm:text-5xl text-[#2b2a2e]">
+              {pp.title}
+            </h1>
+            <p className="text-base text-[#5c5b61]">{pp.subtitle}</p>
+          </div>
+
+          <div className="space-y-8">
+            {pp.sections.map((sec) => (
+              <div
+                key={sec.num}
+                className="grid grid-cols-1 md:grid-cols-12 gap-4 border-b border-black/10 pb-6"
+              >
+                <div className="md:col-span-4 space-y-1">
+                  <div className="font-mono-tech text-xs text-[#c89600]">
+                    {sec.num}
+                  </div>
+                  <h2 className="font-display font-bold text-lg text-[#2b2a2e]">
+                    {sec.title}
+                  </h2>
+                </div>
+                <p className="md:col-span-8 text-sm text-[#5c5b61] leading-relaxed">
+                  {sec.body}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Signature Withdrawal Card */}
+          <section
+            id="withdraw"
+            className="scroll-mt-24 bg-[#f4f4f6] border border-[#ffcc00]/50 p-6 sm:p-8 rounded-sm space-y-5"
+          >
+            <div className="space-y-1.5">
+              <h2 className="font-display font-bold text-2xl text-[#c89600]">
+                {pp.withdrawTitle}
+              </h2>
+              <p className="text-sm text-[#5c5b61]">{pp.withdrawSubtitle}</p>
+            </div>
+
+            {withdrawn && (
+              <div className="flex items-center gap-2.5 p-4 bg-[#ffcc00]/15 border border-[#ffcc00]/60 text-[#c89600] text-sm rounded-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{pp.withdrawSuccess}</span>
+              </div>
+            )}
+
+            <form
+              onSubmit={handleWithdraw}
+              className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+            >
+              <label className="block space-y-1.5">
+                <span className="text-xs text-[#5c5b61]">{pp.emailLabel}</span>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full bg-white border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
+                />
+              </label>
+
+              <label className="block space-y-1.5">
+                <span className="text-xs text-[#5c5b61]">{pp.codeLabel}</span>
+                <input
+                  type="text"
+                  required
+                  value={withdrawalCode}
+                  onChange={(e) => setWithdrawalCode(e.target.value)}
+                  placeholder="SCC-XXXX-XXXX-XXXX"
+                  className="w-full bg-white border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm font-mono-tech uppercase text-[#2b2a2e] rounded-sm"
+                />
+              </label>
+
+              {error && (
+                <div className="sm:col-span-2 text-xs text-red-400">
+                  {error}
+                </div>
+              )}
+
+              <div className="sm:col-span-2">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold bg-red-500/90 hover:bg-red-500 text-white rounded-sm transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  {pp.withdrawBtn}
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </main>
+
+      <Footer locale={locale} />
+    </div>
+  );
+}
+
+export default function PrivacyPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white" />}>
+      <PrivacyContent />
+    </Suspense>
+  );
+}

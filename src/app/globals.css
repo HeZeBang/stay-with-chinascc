@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: 80 4% 5.5%;
+  --foreground: 210 8% 88%;
+  --border: 80 3% 20%;
+  --card: 80 3% 8.5%;
+  --card-foreground: 38 30% 92%;
+  --card-border: 80 3% 18%;
+  --popover: 80 3% 8.5%;
+  --popover-foreground: 38 30% 92%;
+  --primary: 210 6% 82%;
+  --primary-foreground: 80 4% 6%;
+  --secondary: 80 3% 10%;
+  --secondary-foreground: 38 30% 92%;
+  --muted: 80 3% 13%;
+  --muted-foreground: 210 5% 62%;
+  --accent: 81 100% 36%;
+  --accent-foreground: 80 30% 4%;
+  --destructive: 6 78% 62%;
+  --destructive-foreground: 30 10% 8%;
+  --input: 80 3% 28%;
+  --ring: 81 100% 36%;
+  --app-font-sans: "Archivo", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --app-font-display: "Saira", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --app-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #2b2a2e;
+    font-family: var(--app-font-sans);
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #2b2a2e;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #e2001a;
+    color: #ffffff;
+  }
+}
+
+.font-display {
+  font-family: var(--app-font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--app-font-mono);
+}
+
+/* Custom subtle scrollbars matching editorial dark UI */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111013;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2e28;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e2001a;
+}
