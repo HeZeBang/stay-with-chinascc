@@ -13,11 +13,13 @@ export default async function HomePage({
   const params = await searchParams;
   const locale = resolveLocale(params.lang);
 
-  const initialStats = getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount);
-  const liveData = listPublicSignatures({
-    limit: 5,
-    sortMode: "latest",
-  });
+  const [initialStats, liveData] = await Promise.all([
+    getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount),
+    listPublicSignatures({
+      limit: 5,
+      sortMode: "latest",
+    }),
+  ]);
 
   return (
     <PetitionHome

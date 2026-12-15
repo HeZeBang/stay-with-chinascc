@@ -42,7 +42,7 @@ export async function PATCH(
   const featuredOrder =
     typeof record.featuredOrder === "number" ? record.featuredOrder : undefined;
 
-  const ok = updateSignatureStatus(numId, { status, featuredOrder });
+  const ok = await updateSignatureStatus(numId, { status, featuredOrder });
   if (!ok) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
@@ -65,7 +65,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Invalid ID" }, { status: 400 });
   }
 
-  const ok = deleteSignatureById(numId);
+  const ok = await deleteSignatureById(numId);
   if (!ok) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

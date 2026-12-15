@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const stats = getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount);
+    const stats = await getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount);
     return NextResponse.json(stats, {
       headers: { "Cache-Control": "no-store" },
     });

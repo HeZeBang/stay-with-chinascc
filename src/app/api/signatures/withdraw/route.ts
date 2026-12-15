@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const deleted = withdrawSignature(email, withdrawalCode);
+  const deleted = await withdrawSignature(email, withdrawalCode);
   if (!deleted) {
     return NextResponse.json(
       { error: "未找到匹配的签名记录，请检查邮箱与撤回代码是否正确" },

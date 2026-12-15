@@ -272,6 +272,11 @@ export interface Dictionary {
       codeLabel: string;
       withdrawBtn: string;
       withdrawSuccess: string;
+      unsubscribeTitle: string;
+      unsubscribeSubtitle: string;
+      unsubscribeEmailLabel: string;
+      unsubscribeBtn: string;
+      unsubscribeSuccess: string;
     };
   };
   errors: {
@@ -280,6 +285,7 @@ export interface Dictionary {
     withdrawFailed: string;
     subscribeFailed: string;
     submitFailed: string;
+    unsubscribeFailed: string;
   };
   admin: {
     kicker: string;
@@ -763,6 +769,12 @@ Sincerely,
       codeLabel: "私人撤回代码",
       withdrawBtn: "立即撤回并删除签名",
       withdrawSuccess: "您的签名已成功撤回并从数据库中永久删除。",
+      unsubscribeTitle: "退订进展邮件",
+      unsubscribeSubtitle:
+        "输入您订阅最新进展时使用的电子邮箱，即可立即从邮件订阅列表中移除。",
+      unsubscribeEmailLabel: "订阅时使用的电子邮箱",
+      unsubscribeBtn: "退订进展邮件",
+      unsubscribeSuccess: "已成功退订，您的邮箱已从进展订阅列表中移除。",
     },
   },
   errors: {
@@ -771,6 +783,7 @@ Sincerely,
     withdrawFailed: "撤回失败，请核对邮箱与撤回代码。",
     subscribeFailed: "订阅失败，请稍后重试。",
     submitFailed: "提交失败，请检查填写内容后重试。",
+    unsubscribeFailed: "退订失败，未找到该邮箱的订阅记录。",
   },
   admin: {
     kicker: "ADMIN CONSOLE",
@@ -1238,6 +1251,12 @@ const zhHant: Dictionary = {
       codeLabel: "私人撤回代碼",
       withdrawBtn: "立即撤回並刪除簽名",
       withdrawSuccess: "您的簽名已成功撤回並從數據庫中永久刪除。",
+      unsubscribeTitle: "退訂進展郵件",
+      unsubscribeSubtitle:
+        "輸入您訂閱最新進展時使用的電子郵箱，即可立即從郵件訂閱列表中移除。",
+      unsubscribeEmailLabel: "訂閱時使用的電子郵箱",
+      unsubscribeBtn: "退訂進展郵件",
+      unsubscribeSuccess: "已成功退訂，您的郵箱已從進展訂閱列表中移除。",
     },
   },
   errors: {
@@ -1246,6 +1265,7 @@ const zhHant: Dictionary = {
     withdrawFailed: "撤回失敗，請核對郵箱與撤回代碼。",
     subscribeFailed: "訂閱失敗，請稍後重試。",
     submitFailed: "提交失敗，請檢查填寫內容後重試。",
+    unsubscribeFailed: "退訂失敗，未找到該郵箱的訂閱記錄。",
   },
   admin: {
     kicker: "ADMIN CONSOLE",
@@ -1713,6 +1733,12 @@ const en: Dictionary = {
       codeLabel: "Private Withdrawal Code",
       withdrawBtn: "Withdraw & Delete Signature",
       withdrawSuccess: "Your signature has been withdrawn and permanently deleted from the database.",
+      unsubscribeTitle: "Unsubscribe from Updates",
+      unsubscribeSubtitle:
+        "Enter the email address you used to subscribe to remove it from our updates mailing list.",
+      unsubscribeEmailLabel: "Subscribed Email Address",
+      unsubscribeBtn: "Unsubscribe",
+      unsubscribeSuccess: "You have been unsubscribed and your email has been removed.",
     },
   },
   errors: {
@@ -1721,6 +1747,7 @@ const en: Dictionary = {
     withdrawFailed: "Withdrawal failed. Please verify your email and withdrawal code.",
     subscribeFailed: "Subscription failed. Please try again later.",
     submitFailed: "Submission failed. Please check your entries and try again.",
+    unsubscribeFailed: "Unsubscribe failed. No subscription found for that email.",
   },
   admin: {
     kicker: "ADMIN CONSOLE",

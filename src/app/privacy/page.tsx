@@ -18,6 +18,10 @@ function PrivacyContent() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [withdrawn, setWithdrawn] = useState(false);
+  const [subEmail, setSubEmail] = useState("");
+  const [unsubLoading, setUnsubLoading] = useState(false);
+  const [unsubError, setUnsubError] = useState<string | null>(null);
+  const [unsubscribed, setUnsubscribed] = useState(false);
 
   const handleWithdraw = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +44,33 @@ function PrivacyContent() {
       setWithdrawalCode("");
     } catch {
       setError(dict.errors.networkError);
+    } finally {
       setLoading(false);
+    }
+  };
+
+  const handleUnsubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setUnsubError(null);
+    setUnsubscribed(false);
+    setUnsubLoading(true);
+    try {
+      const res = await fetch("/api/subscribe/unsubscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: subEmail }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setUnsubError(data.error || dict.errors.unsubscribeFailed);
+        return;
+      }
+      setUnsubscribed(true);
+      setSubEmail("");
+    } catch {
+      setUnsubError(dict.errors.networkError);
+    } finally {
+      setUnsubLoading(false);
     }
   };
 
@@ -142,6 +172,58 @@ function PrivacyContent() {
                 </button>
               </div>
             </form>
+          </section>
+
+          {/* Unsubscribe Updates Card */}
+          <section
+            id="unsubscribe"
+            className="scroll-mt-24 bg-[#f4f4f6] border border-black/10 p-6 sm:p-8 rounded-sm space-y-5"
+          >
+            <div className="space-y-1.5">
+              <h2 className="font-display font-bold text-2xl text-[#2b2a2e]">
+                {pp.unsubscribeTitle}
+              </h2>
+              <p className="text-sm text-[#5c5b61]">{pp.unsubscribeSubtitle}</p>
+            </div>
+
+            {unsubscribed && (
+              <div className="flex items-center gap-2.5 p-4 bg-[#ffcc00]/15 border border-[#ffcc00]/60 text-[#c89600] text-sm rounded-sm">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{pp.unsubscribeSuccess}</span>
+              </div>
+            )}
+
+            <form
+              onSubmit={handleUnsubscribe}
+              className="flex flex-col sm:flex-row sm:items-end gap-4"
+            >
+              <label className="flex-1 block space-y-1.5">
+                <span className="text-xs text-[#5c5b61]">
+                  {pp.unsubscribeEmailLabel}
+                </span>
+                <input
+                  type="email"
+                  required
+                  value={subEmail}
+                  onChange={(e) => setSubEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="w-full bg-white border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
+                />
+              </label>
+
+              <button
+                type="submit"
+                disabled={unsubLoading}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs font-bold bg-[#2b2a2e] hover:bg-[#1f1e22] text-white rounded-sm transition-colors cursor-pointer shrink-0"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                {pp.unsubscribeBtn}
+              </button>
+            </form>
+
+            {unsubError && (
+              <div className="text-xs text-red-400">{unsubError}</div>
+            )}
           </section>
         </div>
       </main>

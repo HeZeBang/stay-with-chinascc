@@ -19,7 +19,7 @@ export async function GET(request: NextRequest) {
     const sortMode =
       searchParams.get("sort") === "latest" ? "latest" : "featured";
 
-    const data = listPublicSignatures({
+    const data = await listPublicSignatures({
       q,
       role,
       page,
@@ -119,7 +119,7 @@ export async function POST(request: NextRequest) {
       : null;
 
   try {
-    const created = createSignature({
+    const created = await createSignature({
       fullName,
       email,
       role,

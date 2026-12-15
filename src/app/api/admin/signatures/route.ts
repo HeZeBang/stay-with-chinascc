@@ -17,8 +17,10 @@ export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const status = searchParams.get("status") || "all";
 
-  const signatures = listAdminSignatures(status);
-  const inbox = getAdminInbox();
+  const [signatures, inbox] = await Promise.all([
+    listAdminSignatures(status),
+    getAdminInbox(),
+  ]);
 
   return NextResponse.json({
     signatures,
@@ -33,6 +35,6 @@ export async function DELETE() {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
-  const removed = clearSeedSignatures();
+  const removed = await clearSeedSignatures();
   return NextResponse.json({ success: true, removed });
 }

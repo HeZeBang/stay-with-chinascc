@@ -482,6 +482,8 @@ export function PetitionHome({
                 <img
                   src="/evidence/before-onsite.png"
                   alt={dict.evidence.captions.beforeOnsiteAlt}
+                  width={1980}
+                  height={744}
                   className="w-full h-auto rounded-sm border border-black/10"
                 />
                 <figcaption className="text-xs text-[#5c5b61]">
@@ -492,6 +494,8 @@ export function PetitionHome({
                 <img
                   src="/evidence/after-onsite.png"
                   alt={dict.evidence.captions.afterOnsiteAlt}
+                  width={1920}
+                  height={684}
                   className="w-full h-auto rounded-sm border border-black/10"
                 />
                 <figcaption className="text-xs text-[#5c5b61]">
@@ -502,6 +506,8 @@ export function PetitionHome({
                 <img
                   src="/evidence/before-online.png"
                   alt={dict.evidence.captions.beforeOnlineAlt}
+                  width={1870}
+                  height={1710}
                   className="w-full h-auto rounded-sm border border-black/10"
                 />
                 <figcaption className="text-xs text-[#5c5b61]">
@@ -512,6 +518,8 @@ export function PetitionHome({
                 <img
                   src="/evidence/after-online.png"
                   alt={dict.evidence.captions.afterOnlineAlt}
+                  width={2116}
+                  height={1738}
                   className="w-full h-auto rounded-sm border border-black/10"
                 />
                 <figcaption className="text-xs text-[#5c5b61]">
@@ -525,6 +533,8 @@ export function PetitionHome({
                 <img
                   src="/evidence/isc-logos.png"
                   alt={dict.evidence.captions.logosAlt}
+                  width={2316}
+                  height={1294}
                   className="w-full h-auto rounded-sm border border-black/10"
                 />
                 <figcaption className="text-xs text-[#5c5b61]">
@@ -536,7 +546,7 @@ export function PetitionHome({
                 <video
                   controls
                   preload="metadata"
-                  className="w-full rounded-sm border border-black/10 bg-black"
+                  className="w-full aspect-video rounded-sm border border-black/10 bg-black"
                 >
                   <source src="/evidence/videoplayback.mp4" type="video/mp4" />
                 </video>

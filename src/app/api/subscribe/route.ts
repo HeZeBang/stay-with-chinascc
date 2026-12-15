@@ -27,7 +27,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const result = addSubscriber(name, email);
+    const result = await addSubscriber(name, email);
     return NextResponse.json({ success: true, created: result.created });
   } catch (err) {
     console.error("POST /api/subscribe error:", err);

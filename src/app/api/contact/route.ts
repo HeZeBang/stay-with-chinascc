@@ -38,7 +38,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const created = addContactMessage({ name, replyEmail, subject, message });
+    const created = await addContactMessage({ name, replyEmail, subject, message });
     return NextResponse.json({ success: true, id: created.id }, { status: 201 });
   } catch (err) {
     console.error("POST /api/contact error:", err);

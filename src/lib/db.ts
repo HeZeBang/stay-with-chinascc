@@ -1,7 +1,5 @@
-import Database from "better-sqlite3";
+import { neon, type NeonQueryFunction } from "@neondatabase/serverless";
 import crypto from "crypto";
-import fs from "fs";
-import path from "path";
 import type { LevelId, RoleId } from "@/config/campaign";
 
 export type SignatureStatus = "approved" | "pending" | "rejected";
@@ -38,81 +36,114 @@ export interface StatsResponse {
   updatedAt: string;
 }
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DB_PATH = process.env.DATABASE_PATH || path.join(DATA_DIR, "petition.db");
+type SqlClient = NeonQueryFunction<false, false>;
 
 declare global {
-  var __petitionDb_v4: Database.Database | undefined;
+  var __petitionSql_v1: SqlClient | undefined;
+  var __petitionInit_v1: Promise<void> | undefined;
 }
 
-function getDb(): Database.Database {
-  if (global.__petitionDb_v4) {
-    return global.__petitionDb_v4;
+function getConnectionString(): string {
+  const url =
+    process.env.DATABASE_URL ||
+    process.env.POSTGRES_URL ||
+    process.env.POSTGRES_PRISMA_URL;
+  if (!url) {
+    throw new Error(
+      "DATABASE_URL (or POSTGRES_URL) environment variable is not set."
+    );
   }
+  return url;
+}
 
-  const dir = path.dirname(DB_PATH);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
+function getSql(): SqlClient {
+  if (!global.__petitionSql_v1) {
+    global.__petitionSql_v1 = neon(getConnectionString());
   }
+  return global.__petitionSql_v1;
+}
 
-  const db = new Database(DB_PATH);
-  db.pragma("journal_mode = WAL");
-  db.pragma("foreign_keys = ON");
+function toIsoString(val: unknown): string {
+  if (val instanceof Date) return val.toISOString();
+  if (typeof val === "string") {
+    const parsed = Date.parse(val);
+    return Number.isNaN(parsed) ? val : new Date(parsed).toISOString();
+  }
+  return new Date().toISOString();
+}
 
-  db.exec(`
-    CREATE TABLE IF NOT EXISTS signatures (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      full_name TEXT NOT NULL,
-      email TEXT NOT NULL,
-      email_hash TEXT NOT NULL UNIQUE,
-      role TEXT NOT NULL,
-      level TEXT,
-      title_org TEXT NOT NULL,
-      social_profile TEXT,
-      message TEXT,
-      agree_terms INTEGER NOT NULL DEFAULT 1,
-      show_publicly INTEGER NOT NULL DEFAULT 1,
-      show_message INTEGER NOT NULL DEFAULT 1,
-      show_role_badge INTEGER NOT NULL DEFAULT 1,
-      status TEXT NOT NULL DEFAULT 'approved',
-      featured_order INTEGER NOT NULL DEFAULT 0,
-      is_seed INTEGER NOT NULL DEFAULT 0,
-      withdrawal_code TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
+async function ensureDb(): Promise<SqlClient> {
+  const sql = getSql();
+  if (!global.__petitionInit_v1) {
+    global.__petitionInit_v1 = initSchemaAndSeed(sql).catch((err) => {
+      global.__petitionInit_v1 = undefined;
+      throw err;
+    });
+  }
+  await global.__petitionInit_v1;
+  return sql;
+}
 
-    CREATE INDEX IF NOT EXISTS idx_signatures_status_public
-      ON signatures(status, show_publicly, featured_order DESC, id DESC);
-    CREATE INDEX IF NOT EXISTS idx_signatures_role
-      ON signatures(role);
-
-    CREATE TABLE IF NOT EXISTS subscribers (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT,
-      email TEXT NOT NULL UNIQUE,
-      created_at TEXT NOT NULL
-    );
-
-    CREATE TABLE IF NOT EXISTS contact_messages (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      name TEXT NOT NULL,
-      reply_email TEXT NOT NULL,
-      subject TEXT NOT NULL,
-      message TEXT NOT NULL,
-      created_at TEXT NOT NULL
-    );
-  `);
+async function initSchemaAndSeed(sql: SqlClient): Promise<void> {
+  await sql.transaction([
+    sql`
+      CREATE TABLE IF NOT EXISTS signatures (
+        id SERIAL PRIMARY KEY,
+        full_name TEXT NOT NULL,
+        email TEXT NOT NULL,
+        email_hash TEXT NOT NULL UNIQUE,
+        role TEXT NOT NULL,
+        level TEXT,
+        title_org TEXT NOT NULL,
+        social_profile TEXT,
+        message TEXT,
+        agree_terms BOOLEAN NOT NULL DEFAULT TRUE,
+        show_publicly BOOLEAN NOT NULL DEFAULT TRUE,
+        show_message BOOLEAN NOT NULL DEFAULT TRUE,
+        show_role_badge BOOLEAN NOT NULL DEFAULT TRUE,
+        status TEXT NOT NULL DEFAULT 'approved',
+        featured_order INTEGER NOT NULL DEFAULT 0,
+        is_seed BOOLEAN NOT NULL DEFAULT FALSE,
+        withdrawal_code TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `,
+    sql`
+      CREATE INDEX IF NOT EXISTS idx_signatures_status_public
+        ON signatures(status, show_publicly, featured_order DESC, id DESC)
+    `,
+    sql`
+      CREATE INDEX IF NOT EXISTS idx_signatures_role
+        ON signatures(role)
+    `,
+    sql`
+      CREATE TABLE IF NOT EXISTS subscribers (
+        id SERIAL PRIMARY KEY,
+        name TEXT,
+        email TEXT NOT NULL UNIQUE,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `,
+    sql`
+      CREATE TABLE IF NOT EXISTS contact_messages (
+        id SERIAL PRIMARY KEY,
+        name TEXT NOT NULL,
+        reply_email TEXT NOT NULL,
+        subject TEXT NOT NULL,
+        message TEXT NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      )
+    `,
+  ]);
 
   // Migrate any legacy role names from earlier schema versions
-  db.exec(`
-    UPDATE signatures SET role = 'competitor' WHERE role IN ('current_employee', 'former_employee', 'current_student', 'alumni');
-    UPDATE signatures SET role = 'faculty' WHERE role = 'partner';
-    UPDATE signatures SET role = 'supporter' WHERE role = 'shareholder';
-  `);
+  await sql.transaction([
+    sql`UPDATE signatures SET role = 'competitor' WHERE role IN ('current_employee', 'former_employee', 'current_student', 'alumni')`,
+    sql`UPDATE signatures SET role = 'faculty' WHERE role = 'partner'`,
+    sql`UPDATE signatures SET role = 'supporter' WHERE role = 'shareholder'`,
+  ]);
 
-  seedInitialData(db);
-  global.__petitionDb_v4 = db;
-  return db;
+  await seedInitialData(sql);
 }
 
 export function hashEmail(email: string): string {
@@ -127,11 +158,11 @@ export function generateWithdrawalCode(): string {
   return `SCC-${bytes.slice(0, 4)}-${bytes.slice(4, 8)}-${bytes.slice(8, 12)}`;
 }
 
-function seedInitialData(db: Database.Database) {
-  const row = db
-    .prepare("SELECT COUNT(*) as cnt FROM signatures")
-    .get() as { cnt: number };
-  if (row.cnt > 0) return;
+async function seedInitialData(sql: SqlClient): Promise<void> {
+  const countRows = (await sql`SELECT COUNT(*)::int AS cnt FROM signatures`) as {
+    cnt: number;
+  }[];
+  if ((countRows[0]?.cnt ?? 0) > 0) return;
 
   const seedRows: {
     fullName: string;
@@ -242,44 +273,49 @@ function seedInitialData(db: Database.Database) {
     },
   ];
 
-  const insert = db.prepare(`
-    INSERT INTO signatures (
-      full_name, email, email_hash, role, level, title_org,
-      social_profile, message, agree_terms, show_publicly,
-      show_message, show_role_badge, status, featured_order,
-      is_seed, withdrawal_code, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, 1, 1, 1, 1, 'approved', ?, 1, ?, ?)
-  `);
-
-  const tx = db.transaction(() => {
-    seedRows.forEach((s, idx) => {
+  await sql.transaction((tx) =>
+    seedRows.map((s, idx) => {
       const fakeEmail = `seed-${idx + 1}@example.invalid`;
-      insert.run(
-        s.fullName,
-        fakeEmail,
-        hashEmail(fakeEmail),
-        s.role,
-        s.level,
-        s.titleOrg,
-        s.message,
-        s.featuredOrder,
-        `SEED-${String(idx + 1).padStart(4, "0")}`,
-        s.createdAt
-      );
-    });
-  });
-
-  tx();
+      return tx`
+        INSERT INTO signatures (
+          full_name, email, email_hash, role, level, title_org,
+          social_profile, message, agree_terms, show_publicly,
+          show_message, show_role_badge, status, featured_order,
+          is_seed, withdrawal_code, created_at
+        ) VALUES (
+          ${s.fullName},
+          ${fakeEmail},
+          ${hashEmail(fakeEmail)},
+          ${s.role},
+          ${s.level},
+          ${s.titleOrg},
+          NULL,
+          ${s.message},
+          TRUE,
+          TRUE,
+          TRUE,
+          TRUE,
+          'approved',
+          ${s.featuredOrder},
+          TRUE,
+          ${`SEED-${String(idx + 1).padStart(4, "0")}`},
+          ${s.createdAt}
+        )
+        ON CONFLICT (email_hash) DO NOTHING
+      `;
+    })
+  );
 }
 
-export function getStats(totalHeadcount: number): StatsResponse {
-  const db = getDb();
+export async function getStats(totalHeadcount: number): Promise<StatsResponse> {
+  const sql = await ensureDb();
 
-  const roleRows = db
-    .prepare(
-      `SELECT role, COUNT(*) as cnt FROM signatures WHERE status = 'approved' GROUP BY role`
-    )
-    .all() as { role: RoleId; cnt: number }[];
+  const roleRows = (await sql`
+    SELECT role, COUNT(*)::int AS cnt
+    FROM signatures
+    WHERE status = 'approved'
+    GROUP BY role
+  `) as { role: RoleId; cnt: number }[];
 
   const byRole: Record<RoleId, number> = {
     competitor: 0,
@@ -291,17 +327,19 @@ export function getStats(totalHeadcount: number): StatsResponse {
 
   let total = 0;
   for (const r of roleRows) {
+    const cnt = Number(r.cnt);
     if (r.role in byRole) {
-      byRole[r.role] = r.cnt;
+      byRole[r.role] = cnt;
     }
-    total += r.cnt;
+    total += cnt;
   }
 
-  const levelRows = db
-    .prepare(
-      `SELECT level, COUNT(*) as cnt FROM signatures WHERE status = 'approved' AND level IS NOT NULL AND level != '' GROUP BY level`
-    )
-    .all() as { level: LevelId; cnt: number }[];
+  const levelRows = (await sql`
+    SELECT level, COUNT(*)::int AS cnt
+    FROM signatures
+    WHERE status = 'approved' AND level IS NOT NULL AND level != ''
+    GROUP BY level
+  `) as { level: LevelId; cnt: number }[];
 
   const byLevel: Record<LevelId, number> = {
     svp_vp: 0,
@@ -316,7 +354,7 @@ export function getStats(totalHeadcount: number): StatsResponse {
 
   for (const l of levelRows) {
     if (l.level in byLevel) {
-      byLevel[l.level] = l.cnt;
+      byLevel[l.level] = Number(l.cnt);
     }
   }
 
@@ -336,98 +374,106 @@ export function getStats(totalHeadcount: number): StatsResponse {
   };
 }
 
-export function listPublicSignatures(params: {
+export async function listPublicSignatures(params: {
   q?: string;
   role?: string;
   page?: number;
   limit?: number;
   withQuoteOnly?: boolean;
   sortMode?: "featured" | "latest";
-}): {
+}): Promise<{
   items: PublicSignature[];
   total: number;
   page: number;
   totalPages: number;
-} {
-  const db = getDb();
+}> {
+  const sql = await ensureDb();
   const limit = Math.min(Math.max(params.limit ?? 20, 1), 100);
   const page = Math.max(params.page ?? 1, 1);
   const offset = (page - 1) * limit;
 
-  const where: string[] = ["status = 'approved'", "show_publicly = 1"];
+  const where: string[] = ["status = 'approved'", "show_publicly = TRUE"];
   const args: unknown[] = [];
 
   if (params.role && params.role !== "all") {
-    where.push("role = ?");
     args.push(params.role);
+    where.push(`role = $${args.length}`);
   }
 
   if (params.withQuoteOnly) {
-    where.push("show_message = 1 AND message IS NOT NULL AND TRIM(message) != ''");
+    where.push(
+      "show_message = TRUE AND message IS NOT NULL AND TRIM(message) != ''"
+    );
   }
 
   if (params.q && params.q.trim()) {
     const pattern = `%${params.q.trim()}%`;
-    where.push("(full_name LIKE ? OR title_org LIKE ? OR (show_message = 1 AND message LIKE ?))");
-    args.push(pattern, pattern, pattern);
+    args.push(pattern);
+    const pIdx = args.length;
+    where.push(
+      `(full_name ILIKE $${pIdx} OR title_org ILIKE $${pIdx} OR (show_message = TRUE AND message ILIKE $${pIdx}))`
+    );
   }
 
   const whereSql = where.join(" AND ");
-  const countRow = db
-    .prepare(`SELECT COUNT(*) as cnt FROM signatures WHERE ${whereSql}`)
-    .get(...args) as { cnt: number };
+  const countRows = (await sql.query(
+    `SELECT COUNT(*)::int AS cnt FROM signatures WHERE ${whereSql}`,
+    args
+  )) as { cnt: number }[];
+  const totalCount = Number(countRows[0]?.cnt ?? 0);
 
   const orderBy =
     params.sortMode === "latest"
-      ? "datetime(created_at) DESC, id DESC"
-      : "featured_order DESC, datetime(created_at) DESC, id DESC";
+      ? "created_at DESC, id DESC"
+      : "featured_order DESC, created_at DESC, id DESC";
 
-  const rows = db
-    .prepare(
-      `SELECT id, full_name, role, level, title_org, message, show_message, show_role_badge, featured_order, is_seed, created_at
-       FROM signatures
-       WHERE ${whereSql}
-       ORDER BY ${orderBy}
-       LIMIT ? OFFSET ?`
-    )
-    .all(...args, limit, offset) as {
+  const limitIdx = args.length + 1;
+  const offsetIdx = args.length + 2;
+  const rows = (await sql.query(
+    `SELECT id, full_name, role, level, title_org, message, show_message, show_role_badge, featured_order, is_seed, created_at
+     FROM signatures
+     WHERE ${whereSql}
+     ORDER BY ${orderBy}
+     LIMIT $${limitIdx} OFFSET $${offsetIdx}`,
+    [...args, limit, offset]
+  )) as {
     id: number;
     full_name: string;
     role: RoleId;
     level: LevelId | null;
     title_org: string;
     message: string | null;
-    show_message: number;
-    show_role_badge: number;
+    show_message: boolean;
+    show_role_badge: boolean;
     featured_order: number;
-    is_seed: number;
-    created_at: string;
+    is_seed: boolean;
+    created_at: Date | string;
   }[];
 
   const items: PublicSignature[] = rows.map((r) => ({
-    id: r.id,
+    id: Number(r.id),
     fullName: r.full_name,
     role: r.role,
     level: r.level,
     titleOrg: r.title_org,
     message: r.show_message ? r.message : null,
     showRoleBadge: Boolean(r.show_role_badge),
-    featuredOrder: r.featured_order,
+    featuredOrder: Number(r.featured_order),
     isSeed: Boolean(r.is_seed),
-    createdAt: r.created_at,
+    createdAt: toIsoString(r.created_at),
   }));
 
-  const totalPages = Math.max(1, Math.ceil(countRow.cnt / limit));
+  const totalPages = Math.max(1, Math.ceil(totalCount / limit));
 
   return {
     items,
-    total: countRow.cnt,
+    total: totalCount,
     page: Math.min(page, totalPages),
     totalPages,
   };
 }
 
-export function createSignature(input: {
+export async function createSignature(input: {
   fullName: string;
   email: string;
   role: RoleId;
@@ -440,124 +486,156 @@ export function createSignature(input: {
   showMessage: boolean;
   showRoleBadge: boolean;
   status: SignatureStatus;
-}): { id: number; withdrawalCode: string; status: SignatureStatus; createdAt: string } {
-  const db = getDb();
+}): Promise<{
+  id: number;
+  withdrawalCode: string;
+  status: SignatureStatus;
+  createdAt: string;
+}> {
+  const sql = await ensureDb();
   const normalizedEmail = input.email.trim().toLowerCase();
   const eHash = hashEmail(normalizedEmail);
 
-  const existing = db
-    .prepare("SELECT id FROM signatures WHERE email_hash = ?")
-    .get(eHash) as { id: number } | undefined;
+  const existing = (await sql`
+    SELECT id FROM signatures WHERE email_hash = ${eHash} LIMIT 1
+  `) as { id: number }[];
 
-  if (existing) {
+  if (existing.length > 0) {
     throw new Error("DUPLICATE_EMAIL");
   }
 
   const withdrawalCode = generateWithdrawalCode();
   const createdAt = new Date().toISOString();
 
-  const res = db
-    .prepare(
-      `INSERT INTO signatures (
+  try {
+    const inserted = (await sql`
+      INSERT INTO signatures (
         full_name, email, email_hash, role, level, title_org,
         social_profile, message, agree_terms, show_publicly,
         show_message, show_role_badge, status, featured_order,
         is_seed, withdrawal_code, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, ?, ?)`
-    )
-    .run(
-      input.fullName.trim(),
-      normalizedEmail,
-      eHash,
-      input.role,
-      input.level || null,
-      input.titleOrg.trim(),
-      input.socialProfile?.trim() || null,
-      input.message?.trim() || null,
-      input.agreeTerms ? 1 : 0,
-      input.showPublicly ? 1 : 0,
-      input.showPublicly && input.showMessage ? 1 : 0,
-      input.showRoleBadge ? 1 : 0,
-      input.status,
-      withdrawalCode,
-      createdAt
-    );
+      ) VALUES (
+        ${input.fullName.trim()},
+        ${normalizedEmail},
+        ${eHash},
+        ${input.role},
+        ${input.level || null},
+        ${input.titleOrg.trim()},
+        ${input.socialProfile?.trim() || null},
+        ${input.message?.trim() || null},
+        ${input.agreeTerms},
+        ${input.showPublicly},
+        ${input.showPublicly && input.showMessage},
+        ${input.showRoleBadge},
+        ${input.status},
+        0,
+        FALSE,
+        ${withdrawalCode},
+        ${createdAt}
+      )
+      RETURNING id
+    `) as { id: number }[];
 
-  return {
-    id: Number(res.lastInsertRowid),
-    withdrawalCode,
-    status: input.status,
-    createdAt,
-  };
+    return {
+      id: Number(inserted[0].id),
+      withdrawalCode,
+      status: input.status,
+      createdAt,
+    };
+  } catch (err) {
+    if (err && typeof err === "object" && "code" in err && err.code === "23505") {
+      throw new Error("DUPLICATE_EMAIL");
+    }
+    throw err;
+  }
 }
 
-export function withdrawSignature(email: string, withdrawalCode: string): boolean {
-  const db = getDb();
+export async function withdrawSignature(
+  email: string,
+  withdrawalCode: string
+): Promise<boolean> {
+  const sql = await ensureDb();
   const eHash = hashEmail(email);
   const code = withdrawalCode.trim().toUpperCase();
 
-  const result = db
-    .prepare("DELETE FROM signatures WHERE email_hash = ? AND UPPER(withdrawal_code) = ?")
-    .run(eHash, code);
+  const deleted = (await sql`
+    DELETE FROM signatures
+    WHERE email_hash = ${eHash} AND UPPER(withdrawal_code) = ${code}
+    RETURNING id
+  `) as { id: number }[];
 
-  return result.changes > 0;
+  return deleted.length > 0;
 }
 
-export function addSubscriber(name: string, email: string): { created: boolean } {
-  const db = getDb();
+export async function removeSubscriber(email: string): Promise<boolean> {
+  const sql = await ensureDb();
   const normalizedEmail = email.trim().toLowerCase();
-  const existing = db
-    .prepare("SELECT id FROM subscribers WHERE email = ?")
-    .get(normalizedEmail);
-  if (existing) {
-    return { created: false };
-  }
-  db.prepare("INSERT INTO subscribers (name, email, created_at) VALUES (?, ?, ?)").run(
-    name.trim() || null,
-    normalizedEmail,
-    new Date().toISOString()
-  );
-  return { created: true };
+  const deleted = (await sql`
+    DELETE FROM subscribers
+    WHERE email = ${normalizedEmail}
+    RETURNING id
+  `) as { id: number }[];
+  return deleted.length > 0;
 }
 
-export function addContactMessage(input: {
+export async function addSubscriber(
+  name: string,
+  email: string
+): Promise<{ created: boolean }> {
+  const sql = await ensureDb();
+  const normalizedEmail = email.trim().toLowerCase();
+
+  const inserted = (await sql`
+    INSERT INTO subscribers (name, email, created_at)
+    VALUES (${name.trim() || null}, ${normalizedEmail}, ${new Date().toISOString()})
+    ON CONFLICT (email) DO NOTHING
+    RETURNING id
+  `) as { id: number }[];
+
+  return { created: inserted.length > 0 };
+}
+
+export async function addContactMessage(input: {
   name: string;
   replyEmail: string;
   subject: string;
   message: string;
-}) {
-  const db = getDb();
-  const res = db
-    .prepare(
-      "INSERT INTO contact_messages (name, reply_email, subject, message, created_at) VALUES (?, ?, ?, ?, ?)"
+}): Promise<{ id: number }> {
+  const sql = await ensureDb();
+  const inserted = (await sql`
+    INSERT INTO contact_messages (name, reply_email, subject, message, created_at)
+    VALUES (
+      ${input.name.trim()},
+      ${input.replyEmail.trim().toLowerCase()},
+      ${input.subject.trim()},
+      ${input.message.trim()},
+      ${new Date().toISOString()}
     )
-    .run(
-      input.name.trim(),
-      input.replyEmail.trim().toLowerCase(),
-      input.subject.trim(),
-      input.message.trim(),
-      new Date().toISOString()
-    );
-  return { id: Number(res.lastInsertRowid) };
+    RETURNING id
+  `) as { id: number }[];
+
+  return { id: Number(inserted[0].id) };
 }
 
 // --- Admin helpers ---
-export function listAdminSignatures(statusFilter?: string): AdminSignature[] {
-  const db = getDb();
-  const where =
-    statusFilter && statusFilter !== "all" ? "WHERE status = ?" : "";
+export async function listAdminSignatures(
+  statusFilter?: string
+): Promise<AdminSignature[]> {
+  const sql = await ensureDb();
+
   const rows = (
     statusFilter && statusFilter !== "all"
-      ? db
-          .prepare(
-            `SELECT * FROM signatures ${where} ORDER BY datetime(created_at) DESC, id DESC LIMIT 200`
-          )
-          .all(statusFilter)
-      : db
-          .prepare(
-            `SELECT * FROM signatures ORDER BY datetime(created_at) DESC, id DESC LIMIT 200`
-          )
-          .all()
+      ? await sql`
+          SELECT * FROM signatures
+          WHERE status = ${statusFilter}
+          ORDER BY created_at DESC, id DESC
+          LIMIT 200
+        `
+      : await sql`
+          SELECT * FROM signatures
+          ORDER BY created_at DESC, id DESC
+          LIMIT 200
+        `
   ) as {
     id: number;
     full_name: string;
@@ -567,19 +645,19 @@ export function listAdminSignatures(statusFilter?: string): AdminSignature[] {
     title_org: string;
     social_profile: string | null;
     message: string | null;
-    agree_terms: number;
-    show_publicly: number;
-    show_message: number;
-    show_role_badge: number;
+    agree_terms: boolean;
+    show_publicly: boolean;
+    show_message: boolean;
+    show_role_badge: boolean;
     status: SignatureStatus;
     featured_order: number;
-    is_seed: number;
+    is_seed: boolean;
     withdrawal_code: string;
-    created_at: string;
+    created_at: Date | string;
   }[];
 
   return rows.map((r) => ({
-    id: r.id,
+    id: Number(r.id),
     fullName: r.full_name,
     email: r.email,
     role: r.role,
@@ -592,64 +670,81 @@ export function listAdminSignatures(statusFilter?: string): AdminSignature[] {
     showMessage: Boolean(r.show_message),
     showRoleBadge: Boolean(r.show_role_badge),
     status: r.status,
-    featuredOrder: r.featured_order,
+    featuredOrder: Number(r.featured_order),
     isSeed: Boolean(r.is_seed),
     withdrawalCode: r.withdrawal_code,
-    createdAt: r.created_at,
+    createdAt: toIsoString(r.created_at),
   }));
 }
 
-export function updateSignatureStatus(
+export async function updateSignatureStatus(
   id: number,
   updates: { status?: SignatureStatus; featuredOrder?: number }
-): boolean {
-  const db = getDb();
+): Promise<boolean> {
+  const sql = await ensureDb();
   const sets: string[] = [];
   const args: unknown[] = [];
 
   if (updates.status) {
-    sets.push("status = ?");
     args.push(updates.status);
+    sets.push(`status = $${args.length}`);
   }
   if (typeof updates.featuredOrder === "number") {
-    sets.push("featured_order = ?");
     args.push(updates.featuredOrder);
+    sets.push(`featured_order = $${args.length}`);
   }
   if (sets.length === 0) return false;
 
   args.push(id);
-  const res = db
-    .prepare(`UPDATE signatures SET ${sets.join(", ")} WHERE id = ?`)
-    .run(...args);
-  return res.changes > 0;
+  const updated = (await sql.query(
+    `UPDATE signatures SET ${sets.join(", ")} WHERE id = $${args.length} RETURNING id`,
+    args
+  )) as { id: number }[];
+
+  return updated.length > 0;
 }
 
-export function deleteSignatureById(id: number): boolean {
-  const db = getDb();
-  const res = db.prepare("DELETE FROM signatures WHERE id = ?").run(id);
-  return res.changes > 0;
+export async function deleteSignatureById(id: number): Promise<boolean> {
+  const sql = await ensureDb();
+  const deleted = (await sql`
+    DELETE FROM signatures WHERE id = ${id} RETURNING id
+  `) as { id: number }[];
+  return deleted.length > 0;
 }
 
-export function clearSeedSignatures(): number {
-  const db = getDb();
-  const res = db.prepare("DELETE FROM signatures WHERE is_seed = 1").run();
-  return res.changes;
+export async function clearSeedSignatures(): Promise<number> {
+  const sql = await ensureDb();
+  const deleted = (await sql`
+    DELETE FROM signatures WHERE is_seed = TRUE RETURNING id
+  `) as { id: number }[];
+  return deleted.length;
 }
 
-export function getAdminInbox() {
-  const db = getDb();
-  const messages = db
-    .prepare("SELECT * FROM contact_messages ORDER BY datetime(created_at) DESC LIMIT 100")
-    .all() as {
+export async function getAdminInbox() {
+  const sql = await ensureDb();
+  const messagesRaw = (await sql`
+    SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 100
+  `) as {
     id: number;
     name: string;
     reply_email: string;
     subject: string;
     message: string;
-    created_at: string;
+    created_at: Date | string;
   }[];
-  const subRow = db
-    .prepare("SELECT COUNT(*) as cnt FROM subscribers")
-    .get() as { cnt: number };
-  return { messages, subscriberCount: subRow.cnt };
+
+  const messages = messagesRaw.map((m) => ({
+    ...m,
+    id: Number(m.id),
+    created_at: toIsoString(m.created_at),
+  }));
+
+  const subRows = (await sql`
+    SELECT COUNT(*)::int AS cnt FROM subscribers
+  `) as { cnt: number }[];
+
+  return {
+    messages,
+    subscriberCount: Number(subRows[0]?.cnt ?? 0),
+  };
 }
