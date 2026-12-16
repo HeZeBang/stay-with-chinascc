@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Search, Rows3, LayoutGrid, Quote } from "lucide-react";
 import { CAMPAIGN_CONFIG, type RoleId } from "@/config/campaign";
 import type { PublicSignature } from "@/lib/db";
@@ -9,8 +9,13 @@ import { getDictionary, type Locale } from "@/lib/i18n";
 interface SupportersDirectoryProps {
   locale: Locale;
   refreshSignal: number;
+  initialDirectory: {
+    items: PublicSignature[];
+    total: number;
+    page: number;
+    totalPages: number;
+  };
 }
-
 type LayoutMode = "row" | "grid" | "quotes";
 
 const ROLE_BADGE_MAP: Record<RoleId, string> = Object.fromEntries(
@@ -32,6 +37,7 @@ function formatDate(iso: string, locale: Locale): string {
 export function SupportersDirectory({
   locale,
   refreshSignal,
+  initialDirectory,
 }: SupportersDirectoryProps) {
   const dict = getDictionary(locale);
   const [query, setQuery] = useState("");
@@ -39,20 +45,22 @@ export function SupportersDirectory({
   const [roleFilter, setRoleFilter] = useState<"all" | RoleId>("all");
   const [layout, setLayout] = useState<LayoutMode>("row");
   const [page, setPage] = useState(1);
-  const [jumpInput, setJumpInput] = useState("1");
+  const [jumpInput, setJumpInput] = useState(String(initialDirectory.page));
 
-  const [items, setItems] = useState<PublicSignature[]>([]);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
-  const [loading, setLoading] = useState(true);
+  const [items, setItems] = useState<PublicSignature[]>(initialDirectory.items);
+  const [total, setTotal] = useState(initialDirectory.total);
+  const [totalPages, setTotalPages] = useState(initialDirectory.totalPages);
+  const [loading, setLoading] = useState(false);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
+    if (query === debouncedQuery) return;
     const t = setTimeout(() => {
       setDebouncedQuery(query);
       setPage(1);
     }, 250);
     return () => clearTimeout(t);
-  }, [query]);
+  }, [query, debouncedQuery]);
 
   const fetchList = useCallback(async () => {
     setLoading(true);
@@ -79,6 +87,10 @@ export function SupportersDirectory({
   }, [debouncedQuery, roleFilter, page, layout]);
 
   useEffect(() => {
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      return;
+    }
     fetchList();
   }, [fetchList, refreshSignal]);
 

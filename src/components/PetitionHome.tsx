@@ -17,6 +17,12 @@ interface PetitionHomeProps {
   initialLocale: Locale;
   initialStats: StatsResponse;
   initialLiveSignatures: PublicSignature[];
+  initialDirectory: {
+    items: PublicSignature[];
+    total: number;
+    page: number;
+    totalPages: number;
+  };
 }
 
 const ROLE_BADGE_MAP: Record<RoleId, string> = Object.fromEntries(
@@ -53,6 +59,7 @@ export function PetitionHome({
   initialLocale,
   initialStats,
   initialLiveSignatures,
+  initialDirectory,
 }: PetitionHomeProps) {
   const [locale, setLocale] = useState<Locale>(initialLocale);
   const [stats, setStats] = useState<StatsResponse>(initialStats);
@@ -83,6 +90,9 @@ export function PetitionHome({
   };
 
   const refreshLive = useCallback(async () => {
+    if (typeof document !== "undefined" && document.visibilityState === "hidden") {
+      return;
+    }
     try {
       const [statsRes, liveRes] = await Promise.all([
         fetch("/api/stats", { cache: "no-store" }),
@@ -889,7 +899,11 @@ export function PetitionHome({
         </section>
 
         {/* SUPPORTERS DIRECTORY */}
-        <SupportersDirectory locale={locale} refreshSignal={refreshSignal} />
+        <SupportersDirectory
+          locale={locale}
+          refreshSignal={refreshSignal}
+          initialDirectory={initialDirectory}
+        />
 
         {/* NEWSLETTER / UPDATES SECTION */}
         <section

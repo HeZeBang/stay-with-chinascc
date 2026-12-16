@@ -13,11 +13,15 @@ export default async function HomePage({
   const params = await searchParams;
   const locale = resolveLocale(params.lang);
 
-  const [initialStats, liveData] = await Promise.all([
+  const [initialStats, liveData, initialDirectory] = await Promise.all([
     getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount),
     listPublicSignatures({
       limit: 5,
       sortMode: "latest",
+    }),
+    listPublicSignatures({
+      limit: 20,
+      sortMode: "featured",
     }),
   ]);
 
@@ -26,6 +30,7 @@ export default async function HomePage({
       initialLocale={locale}
       initialStats={initialStats}
       initialLiveSignatures={liveData.items}
+      initialDirectory={initialDirectory}
     />
   );
 }
