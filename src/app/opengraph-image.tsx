@@ -124,14 +124,14 @@ export default async function OpenGraphImage() {
               style={{
                 display: "flex",
                 flexDirection: "column",
-                fontSize: 64,
+                fontSize: 54,
                 fontWeight: 900,
-                lineHeight: 1.06,
+                lineHeight: 1.08,
                 letterSpacing: "-0.03em",
               }}
             >
-              <span>Reinstate Mainland China</span>
-              <span style={{ color: "#ffcc00" }}>SCC Teams</span>
+              <span>Reinstate</span>
+              <span style={{ color: "#ffcc00" }}>Mainland China SCC Teams</span>
             </div>
             <div
               style={{
