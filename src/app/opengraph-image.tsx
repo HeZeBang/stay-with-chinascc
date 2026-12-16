@@ -131,18 +131,20 @@ export default async function OpenGraphImage() {
               }}
             >
               <span>Reinstate Mainland China</span>
-              <span style={{ color: "#ffcc00" }}>Student Cluster Teams</span>
+              <span style={{ color: "#ffcc00" }}>SCC Teams</span>
             </div>
             <div
               style={{
-                fontSize: 27,
+                fontSize: 23,
                 fontWeight: 600,
                 color: "#cbc9d4",
-                lineHeight: 1.38,
+                lineHeight: 1.42,
               }}
             >
-              Calling on ISC &amp; HPCAC for due process, transparent rules,
-              and a fair, non-discriminatory competition.
+              Reinstate the silently removed Mainland China teams pending a
+              transparent review and clear rule-based justification, and
+              guarantee a fair, non-discriminatory environment for all student
+              participants.
             </div>
           </div>
 
@@ -207,7 +209,7 @@ export default async function OpenGraphImage() {
             color: "#a7a5b3",
           }}
         >
-          <span>Science belongs to all humanity · staywithchinascc.org</span>
+          <span>Supercomputing and science belong to all humanity · staywithchinascc.org</span>
           <div
             style={{
               display: "flex",
