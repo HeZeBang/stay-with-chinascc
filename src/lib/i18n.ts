@@ -496,7 +496,7 @@ const zhHans: Dictionary = {
     ],
     confirmedFactsTitle: "已证实的事实（What is confirmed）",
     confirmedFactsItems: [
-      "2025 年，共有 9 支来自中国大陆的高校队伍参加 ISC 学生超算竞赛，其中清华大学夺得线下总冠军，北京大学获得线上亚军。",
+      "2025 年，共有 9 支来自中国大陆的高校队伍参加 ISC 学生超算竞赛，其中清华大学获得线下亚军，北京大学夺得线上冠军。",
       "本届赛事中，中国大陆入围队伍骤降至 4 支（北京大学、清华大学、中山大学、浙江大学），绝大多数申请队伍仅收到毫无解释的模板拒信。",
       "就在今日，上述全部 4 支已入围队伍在未获任何通知和说明的情况下，被官网静默删除；与此同时，赛事赞助方华为（Huawei）也被一并移出名单。",
     ],
@@ -509,7 +509,7 @@ const zhHans: Dictionary = {
       "我们是来自全球的现任及往届学生超算竞赛队员、高校指导教师、高性能计算工程师、科研人员以及开放科学的支持者。我们怀着对国际超算事业的深切敬意写下这封信，并向组委会提出明确诉求：就静默删除所有中国大陆参赛队伍一事给出公开交代，并在透明、依规的审查完成前恢复相关队伍的参赛资格——除非你们能够依据事先规定、透明公开的赛事规则，提供确凿、具体的书面理由。",
     section01Heading: "01 | 耀眼的超算成绩值得一份公平透明的对待",
     section01Paragraphs: [
-      "多年来，中国大陆高校超算队一直是全球 HPC 社区最具活力与奉献精神的力量之一。他们一次次刷新性能纪录，探索集群架构极限，慷慨地分享我们的方案与代码，并为世界各地的科研机构与科技行业输送了大量顶尖超算人才。就在去年，一共 9 支队伍成功入围比赛，清华大学斩获了 ISC 线下冠军，北京大学摘得线上亚军。无数学生为这场比赛倾注了数月的心血与不眠之夜，只因他们相信 ISC 中“International（国际）”一词的承诺：在这里，决定胜负的是技术与拼搏，而不是种族与国籍。这份努力期望的不是悄无声息的抹去，而是此刻最基本的公平。",
+      "多年来，中国大陆高校超算队一直是全球 HPC 社区最具活力与奉献精神的力量之一。他们一次次刷新性能纪录，探索集群架构极限，慷慨地分享我们的方案与代码，并为世界各地的科研机构与科技行业输送了大量顶尖超算人才。就在去年，一共 9 支队伍成功入围比赛，清华大学夺得 ISC 线下亚军，北京大学摘得线上冠军。无数学生为这场比赛倾注了数月的心血与不眠之夜，只因他们相信 ISC 中“International（国际）”一词的承诺：在这里，决定胜负的是技术与拼搏，而不是种族与国籍。这份努力期望的不是悄无声息的抹去，而是此刻最基本的公平。",
     ],
     section02Heading: "02 | 不断蔓延的静默排斥与隐性偏见",
     section02Paragraphs: [
@@ -1016,7 +1016,7 @@ const zhHant: Dictionary = {
     ],
     confirmedFactsTitle: "已證實的事實（What is confirmed）",
     confirmedFactsItems: [
-      "2025 年，共有 9 支來自中國大陸的高校隊伍參加 ISC 學生超算競賽，其中清華大學奪得線下總冠軍，北京大學獲得線上亞軍。",
+      "2025 年，共有 9 支來自中國大陸的高校隊伍參加 ISC 學生超算競賽，其中清華大學獲得線下亞軍，北京大學奪得線上冠軍。",
       "本屆賽事中，中國大陸入圍隊伍驟降至 4 支（北京大學、清華大學、中山大學、浙江大學），絕大多數申請隊伍僅收到毫無解釋的模板拒信。",
       "就在今日，上述全部 4 支已入圍隊伍在未獲任何通知和說明的情況下，被官網靜默刪除；與此同時，賽事贊助方華為（Huawei）也被一併移出名單。",
     ],
@@ -1029,7 +1029,7 @@ const zhHant: Dictionary = {
       "我們是來自全球的現任及往屆學生超算競賽隊員、高校指導教師、高性能計算工程師、科研人員以及開放科學的支持者。我們懷著對國際超算事業的深切敬意寫下這封信，並向組委會提出明確訴求：就靜默刪除所有中國大陸參賽隊伍一事給出公開交代，並在透明、依規的審查完成前恢復相關隊伍的參賽資格——除非你們能夠依據事先規定、透明公開的賽事規則，提供確鑿、具體的書面理由。",
     section01Heading: "01 | 耀眼的超算成績值得一份公平透明的對待",
     section01Paragraphs: [
-      "多年來，中國大陸高校超算隊一直是全球 HPC 社區最具活力與奉獻精神的力量之一。他們一次次刷新性能紀錄，探索集群架構極限，慷慨地分享我們的方案與代碼，並為世界各地的科研機構與科技行業輸送了大量頂尖超算人才。就在去年，一共 9 支隊伍成功入圍比賽，清華大學斬獲了 ISC 線下冠軍，北京大學摘得線上亞軍。無數學生為這場比賽傾注了數月的心血與不眠之夜，只因他們相信 ISC 中「International（國際）」一詞的承諾：在這裡，決定勝負的是技術與拼搏，而不是種族與國籍。這份努力期望的不是悄無聲息的抹去，而是此刻最基本的公平。",
+      "多年來，中國大陸高校超算隊一直是全球 HPC 社區最具活力與奉獻精神的力量之一。他們一次次刷新性能紀錄，探索集群架構極限，慷慨地分享我們的方案與代碼，並為世界各地的科研機構與科技行業輸送了大量頂尖超算人才。就在去年，一共 9 支隊伍成功入圍比賽，清華大學奪得 ISC 線下亞軍，北京大學摘得線上冠軍。無數學生為這場比賽傾注了數月的心血與不眠之夜，只因他們相信 ISC 中「International（國際）」一詞的承諾：在這裡，決定勝負的是技術與拼搏，而不是種族與國籍。這份努力期望的不是悄無聲息的抹去，而是此刻最基本的公平。",
     ],
     section02Heading: "02 | 不斷蔓延的靜默排斥與隱性偏見",
     section02Paragraphs: [
@@ -1520,7 +1520,7 @@ const en: Dictionary = {
     ],
     confirmedFactsTitle: "What is confirmed",
     confirmedFactsItems: [
-      "In 2025, 9 university teams from Mainland China competed in the ISC Student Cluster Competition, with Tsinghua University winning the on-site championship and Peking University placing as online runner-up.",
+      "In 2025, 9 university teams from Mainland China competed in the ISC Student Cluster Competition, with Tsinghua University placing as on-site runner-up and Peking University winning the online championship.",
       "For this cycle, Mainland China's accepted teams dropped sharply to 4 (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University), while most applicants received only generic rejection templates with no explanation.",
       "Today, all 4 previously listed teams were silently removed from the official website without any notice or explanation; at the same time, event sponsor Huawei was also removed from the list.",
     ],
@@ -1533,7 +1533,7 @@ const en: Dictionary = {
       "We are current and former Student Cluster Competition participants, university faculty advisors, HPC engineers, researchers, and open-science supporters from around the world. Writing with deep respect for international supercomputing, we urge the committees to provide a public explanation for the silent removal of all Mainland China teams and to reinstate them pending a transparent, rule-based review—unless you can provide concrete, written grounds based on pre-published competition rules.",
     section01Heading: "01 | Outstanding HPC Achievements Deserve Fair and Transparent Treatment",
     section01Paragraphs: [
-      "For years, university SCC teams from Mainland China have been among the most dedicated and vibrant contributors to the global HPC community. They have repeatedly broken performance records, pushed cluster architecture limits, generously shared their solutions and code, and trained top HPC talent for research institutions and industry worldwide. Just last year, 9 teams qualified, with Tsinghua University winning the ISC on-site championship and Peking University earning the online runner-up title. Countless students poured months of effort and sleepless nights into this competition because they believed in the promise of 'International' in ISC—where skill and perseverance, not race or nationality, decide the outcome. That effort deserves basic fairness, not silent erasure.",
+      "For years, university SCC teams from Mainland China have been among the most dedicated and vibrant contributors to the global HPC community. They have repeatedly broken performance records, pushed cluster architecture limits, generously shared their solutions and code, and trained top HPC talent for research institutions and industry worldwide. Just last year, 9 teams qualified, with Tsinghua University earning the ISC on-site runner-up title and Peking University winning the online championship. Countless students poured months of effort and sleepless nights into this competition because they believed in the promise of 'International' in ISC—where skill and perseverance, not race or nationality, decide the outcome. That effort deserves basic fairness, not silent erasure.",
     ],
     section02Heading: "02 | Spreading Silent Exclusion and Implicit Bias",
     section02Paragraphs: [
