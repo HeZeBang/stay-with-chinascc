@@ -221,6 +221,7 @@ export interface Dictionary {
     close: string;
     cardKicker: string;
     cardCountSuffix: string;
+    scanToSign: string;
   };
   footer: {
     disclaimer: string;
@@ -662,6 +663,7 @@ const zhHans: Dictionary = {
     close: "关闭",
     cardKicker: "STAY WITH CHINASCC · OPEN LETTER",
     cardCountSuffix: "位联名签署者",
+    scanToSign: "扫码访问并签署",
   },
   footer: {
     disclaimer:
@@ -1181,6 +1183,7 @@ const zhHant: Dictionary = {
     close: "關閉",
     cardKicker: "STAY WITH CHINASCC · OPEN LETTER",
     cardCountSuffix: "位聯名簽署者",
+    scanToSign: "掃碼訪問並簽署",
   },
   footer: {
     disclaimer:
@@ -1684,6 +1687,7 @@ const en: Dictionary = {
     close: "Close",
     cardKicker: "STAY WITH CHINASCC · OPEN LETTER",
     cardCountSuffix: "signatories",
+    scanToSign: "Scan to sign",
   },
   footer: {
     disclaimer:

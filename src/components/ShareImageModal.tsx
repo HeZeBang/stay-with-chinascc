@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Download, X } from "lucide-react";
+import { create as createQrCode } from "qrcode";
 import { CAMPAIGN_CONFIG } from "@/config/campaign";
 import type { StatsResponse } from "@/lib/db";
 import { getDictionary, type Locale } from "@/lib/i18n";
@@ -139,26 +140,78 @@ export function ShareImageModal({
 
     // Right stat box
     ctx.fillStyle = "#222127";
-    ctx.fillRect(774, 138, 362, 355);
+    ctx.fillRect(774, 138, 362, 300);
     ctx.strokeStyle = "rgba(255, 204, 0, 0.55)";
     ctx.lineWidth = 2;
-    ctx.strokeRect(774, 138, 362, 355);
+    ctx.strokeRect(774, 138, 362, 300);
 
+    ctx.textBaseline = "middle";
     ctx.fillStyle = "#b4b2bc";
     ctx.font = "bold 20px sans-serif";
-    ctx.fillText(dict.hero.counterTitle, 808, 192);
+    ctx.fillText(dict.hero.counterTitle, 808, 182);
 
     ctx.fillStyle = "#ffcc00";
     ctx.font = "bold 92px sans-serif";
-    ctx.fillText(stats.total.toLocaleString(), 808, 290);
+    ctx.fillText(stats.total.toLocaleString(), 808, 268);
 
     ctx.fillStyle = "#f4f4f6";
     ctx.font = "20px sans-serif";
-    ctx.fillText(dict.shareModal.cardCountSuffix, 808, 368);
+    ctx.fillText(dict.shareModal.cardCountSuffix, 808, 334);
 
     ctx.fillStyle = "#ffcc00";
     ctx.font = "16px monospace";
-    ctx.fillText(CAMPAIGN_CONFIG.handle, 808, 446);
+    ctx.fillText(CAMPAIGN_CONFIG.handle, 808, 398);
+
+    // QR panel below stat box
+    ctx.fillStyle = "#222127";
+    ctx.fillRect(774, 458, 362, 132);
+    ctx.strokeStyle = "rgba(255, 204, 0, 0.55)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(774, 458, 362, 132);
+
+    const qrBoxSize = 112;
+    const qrX = 788;
+    const qrY = 468;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(qrX, qrY, qrBoxSize, qrBoxSize);
+
+    const qrCode = createQrCode(CAMPAIGN_CONFIG.siteUrl, {
+      errorCorrectionLevel: "M",
+    });
+    const qrModules = qrCode.modules;
+    const quiet = 2;
+    const moduleSize = Math.max(
+      1,
+      Math.floor(qrBoxSize / (qrModules.size + quiet * 2))
+    );
+    const qrDrawSize = moduleSize * qrModules.size;
+    const qrDrawX = qrX + Math.floor((qrBoxSize - qrDrawSize) / 2);
+    const qrDrawY = qrY + Math.floor((qrBoxSize - qrDrawSize) / 2);
+    ctx.fillStyle = "#18171c";
+    for (let row = 0; row < qrModules.size; row++) {
+      for (let col = 0; col < qrModules.size; col++) {
+        if (qrModules.get(row, col)) {
+          ctx.fillRect(
+            qrDrawX + col * moduleSize,
+            qrDrawY + row * moduleSize,
+            moduleSize,
+            moduleSize
+          );
+        }
+      }
+    }
+
+    ctx.fillStyle = "#ffcc00";
+    ctx.font = "bold 20px sans-serif";
+    ctx.fillText(dict.shareModal.scanToSign, 918, 510);
+
+    ctx.fillStyle = "#b4b2bc";
+    ctx.font = "14px monospace";
+    ctx.fillText(
+      CAMPAIGN_CONFIG.siteUrl.replace(/^https?:\/\//, ""),
+      918,
+      540
+    );
   }, [open, stats, dict]);
 
   if (!open) return null;
