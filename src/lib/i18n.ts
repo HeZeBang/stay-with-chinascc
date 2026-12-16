@@ -286,6 +286,15 @@ export interface Dictionary {
       downloadCode: string;
       clearLocalCode: string;
       localClearedNotice: string;
+      manageTitle: string;
+      manageSubtitle: string;
+      loadBtn: string;
+      loadingBtn: string;
+      saveBtn: string;
+      savingBtn: string;
+      saveSuccess: string;
+      loadFailed: string;
+      saveFailed: string;
     };
   };
   errors: {
@@ -795,6 +804,16 @@ Sincerely,
       downloadCode: "下载保存",
       clearLocalCode: "清除本地缓存",
       localClearedNotice: "已从当前浏览器的本地存储中清除撤回代码。",
+      manageTitle: "修改签名信息与可见性",
+      manageSubtitle:
+        "凭签署邮箱与私人撤回代码，可修改署名、签署身份、头衔/机构及公开可见性选项（不支持修改或追加留言内容）。",
+      loadBtn: "读取当前信息",
+      loadingBtn: "读取中…",
+      saveBtn: "保存修改",
+      savingBtn: "保存中…",
+      saveSuccess: "签名信息与可见性设置已更新。",
+      loadFailed: "未找到匹配的签名记录，请核对邮箱与撤回代码。",
+      saveFailed: "保存失败，请检查填写内容后重试。",
     },
   },
   errors: {
@@ -1288,6 +1307,16 @@ const zhHant: Dictionary = {
       downloadCode: "下載保存",
       clearLocalCode: "清除本地緩存",
       localClearedNotice: "已從當前瀏覽器的本地存儲中清除撤回代碼。",
+      manageTitle: "修改簽名信息與可見性",
+      manageSubtitle:
+        "憑簽署郵箱與私人撤回代碼，可修改署名、簽署身份、頭銜/機構及公開可見性選項（不支持修改或追加留言內容）。",
+      loadBtn: "讀取當前信息",
+      loadingBtn: "讀取中…",
+      saveBtn: "保存修改",
+      savingBtn: "保存中…",
+      saveSuccess: "簽名信息與可見性設置已更新。",
+      loadFailed: "未找到匹配的簽名記錄，請核對郵箱與撤回代碼。",
+      saveFailed: "保存失敗，請檢查填寫內容後重試。",
     },
   },
   errors: {
@@ -1781,6 +1810,16 @@ const en: Dictionary = {
       downloadCode: "Download Code",
       clearLocalCode: "Clear Local Cache",
       localClearedNotice: "Withdrawal code cleared from this browser's localStorage.",
+      manageTitle: "Update Signature Info & Visibility",
+      manageSubtitle:
+        "Use your signing email and private withdrawal code to update your display name, role, title/affiliation, and visibility options (editing or adding a message is not permitted).",
+      loadBtn: "Load Current Info",
+      loadingBtn: "Loading…",
+      saveBtn: "Save Changes",
+      savingBtn: "Saving…",
+      saveSuccess: "Your signature info and visibility settings have been updated.",
+      loadFailed: "No matching signature found. Please check your email and withdrawal code.",
+      saveFailed: "Failed to save changes. Please check your entries and try again.",
     },
   },
   errors: {

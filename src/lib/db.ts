@@ -567,6 +567,86 @@ export async function withdrawSignature(
   return deleted.length > 0;
 }
 
+export interface EditableSignatureInfo {
+  fullName: string;
+  role: RoleId;
+  level: LevelId | null;
+  titleOrg: string;
+  showPublicly: boolean;
+  showMessage: boolean;
+  showRoleBadge: boolean;
+}
+
+export async function getSignatureByCredentials(
+  email: string,
+  withdrawalCode: string
+): Promise<EditableSignatureInfo | null> {
+  const sql = await ensureDb();
+  const eHash = hashEmail(email);
+  const code = withdrawalCode.trim().toUpperCase();
+
+  const rows = (await sql`
+    SELECT full_name, role, level, title_org, show_publicly, show_message, show_role_badge
+    FROM signatures
+    WHERE email_hash = ${eHash} AND UPPER(withdrawal_code) = ${code}
+    LIMIT 1
+  `) as {
+    full_name: string;
+    role: RoleId;
+    level: LevelId | null;
+    title_org: string;
+    show_publicly: boolean;
+    show_message: boolean;
+    show_role_badge: boolean;
+  }[];
+
+  const r = rows[0];
+  if (!r) return null;
+
+  return {
+    fullName: r.full_name,
+    role: r.role,
+    level: r.level,
+    titleOrg: r.title_org,
+    showPublicly: Boolean(r.show_publicly),
+    showMessage: Boolean(r.show_message),
+    showRoleBadge: Boolean(r.show_role_badge),
+  };
+}
+
+export async function updateSignatureByCredentials(input: {
+  email: string;
+  withdrawalCode: string;
+  fullName: string;
+  role: RoleId;
+  level: LevelId | null;
+  titleOrg: string;
+  showPublicly: boolean;
+  showMessage: boolean;
+  showRoleBadge: boolean;
+}): Promise<boolean> {
+  const sql = await ensureDb();
+  const eHash = hashEmail(input.email);
+  const code = input.withdrawalCode.trim().toUpperCase();
+
+  const updated = (await sql`
+    UPDATE signatures
+    SET
+      full_name = ${input.fullName.trim()},
+      role = ${input.role},
+      level = ${input.level},
+      title_org = ${input.titleOrg.trim()},
+      show_publicly = ${input.showPublicly},
+      show_message = ${input.showPublicly && input.showMessage},
+      show_role_badge = ${input.showRoleBadge},
+      featured_order = 0
+    WHERE email_hash = ${eHash} AND UPPER(withdrawal_code) = ${code}
+    RETURNING id
+  `) as { id: number }[];
+
+  return updated.length > 0;
+}
+
 export async function removeSubscriber(email: string): Promise<boolean> {
   const sql = await ensureDb();
   const normalizedEmail = email.trim().toLowerCase();
