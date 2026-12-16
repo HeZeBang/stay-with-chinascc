@@ -496,7 +496,7 @@ const zhHans: Dictionary = {
     ],
     confirmedFactsTitle: "已证实的事实（What is confirmed）",
     confirmedFactsItems: [
-      "2025 年，共有 9 支来自中国大陆的高校队伍参加 ISC 学生超算竞赛，其中清华大学获得线下亚军，北京大学夺得线上冠军。",
+      "2026 年，共有 9 支来自中国大陆的高校队伍参加 ISC 学生超算竞赛，其中北京大学夺得线下总冠军，清华大学获得线上亚军。",
       "本届赛事中，中国大陆入围队伍骤降至 4 支（北京大学、清华大学、中山大学、浙江大学），绝大多数申请队伍仅收到毫无解释的模板拒信。",
       "就在今日，上述全部 4 支已入围队伍在未获任何通知和说明的情况下，被官网静默删除；与此同时，赛事赞助方华为（Huawei）也被一并移出名单。",
     ],
@@ -509,11 +509,11 @@ const zhHans: Dictionary = {
       "我们是来自全球的现任及往届学生超算竞赛队员、高校指导教师、高性能计算工程师、科研人员以及开放科学的支持者。我们怀着对国际超算事业的深切敬意写下这封信，并向组委会提出明确诉求：就静默删除所有中国大陆参赛队伍一事给出公开交代，并在透明、依规的审查完成前恢复相关队伍的参赛资格——除非你们能够依据事先规定、透明公开的赛事规则，提供确凿、具体的书面理由。",
     section01Heading: "01 | 耀眼的超算成绩值得一份公平透明的对待",
     section01Paragraphs: [
-      "多年来，中国大陆高校超算队一直是全球 HPC 社区最具活力与奉献精神的力量之一。他们一次次刷新性能纪录，探索集群架构极限，慷慨地分享我们的方案与代码，并为世界各地的科研机构与科技行业输送了大量顶尖超算人才。就在去年，一共 9 支队伍成功入围比赛，清华大学夺得 ISC 线下亚军，北京大学摘得线上冠军。无数学生为这场比赛倾注了数月的心血与不眠之夜，只因他们相信 ISC 中“International（国际）”一词的承诺：在这里，决定胜负的是技术与拼搏，而不是种族与国籍。这份努力期望的不是悄无声息的抹去，而是此刻最基本的公平。",
+      "多年来，中国大陆高校超算队一直是全球 HPC 社区最具活力与奉献精神的力量之一。他们一次次刷新性能纪录，探索集群架构极限，慷慨地分享我们的方案与代码，并为世界各地的科研机构与科技行业输送了大量顶尖超算人才。就在今年早些时候的 ISC 2026，一共 9 支队伍成功入围比赛，北京大学夺得线下总冠军，清华大学获得线上亚军。无数学生为这场比赛倾注了数月的心血与不眠之夜，只因他们相信 ISC 中“International（国际）”一词的承诺：在这里，决定胜负的是技术与拼搏，而不是种族与国籍。这份努力期望的不是悄无声息的抹去，而是此刻最基本的公平。",
     ],
     section02Heading: "02 | 不断蔓延的静默排斥与隐性偏见",
     section02Paragraphs: [
-      "我们无从得知组委会闭门会议中的讨论细节，但结果已摆在所有人面前：从 2025 年的 9 支队伍，到本届揭榜时的 4 支，再到一夜之间归零——没有一封告知邮件，没有一份公开声明，甚至没有最基本的程序尊重。大多数落选队伍只能面对冰冷的模板拒信手足无措，发出的质询邮件也石沉大海。到如今，连凭借实力突围的清北中浙四校也在毫无波澜中被直接删除——没有公开声明，没有通知说明，更没有问过无数参赛师生的意见。更令人匪夷所思的是，连出资支持赛事的赞助商华为也一同被移出名单。我们原以为只有参赛学生需要经过选拔，没想到连出资赞助科学进步的赞助方也逃不过黑箱式的资格审查。",
+      "我们无从得知组委会闭门会议中的讨论细节，但结果已摆在所有人面前：从 2026 年的 9 支队伍，到本届揭榜时的 4 支，再到一夜之间归零——没有一封告知邮件，没有一份公开声明，甚至没有最基本的程序尊重。大多数落选队伍只能面对冰冷的模板拒信手足无措，发出的质询邮件也石沉大海。到如今，连凭借实力突围的清北中浙四校也在毫无波澜中被直接删除——没有公开声明，没有通知说明，更没有问过无数参赛师生的意见。更令人匪夷所思的是，连出资支持赛事的赞助商华为也一同被移出名单。我们原以为只有参赛学生需要经过选拔，没想到连出资赞助科学进步的赞助方也逃不过黑箱式的资格审查。",
       "更令人痛心的是，这绝非孤立事件。就在去年的 APAC-SCC 竞赛中，来自中国大陆的队伍也曾突然收到组委会通知，称无法提供比赛算力——即便所涉及的硬件只是以远程开发的形式短暂提供给参赛的学生——而这是公平竞赛的基础。背后的逻辑如出一辙：手无寸铁的学生没有反抗的筹码，面对权利，他们成了最容易被牺牲的对象。",
       "我们无法将这种沉默与当下不断常态化的反华、反亚裔偏见割裂开来。在 Chef Liang（梁杰财）遇袭身亡等悲剧发生后，整个社会都在高声谴责针对亚裔与华人的仇恨与暴力；然而在科学与学术的殿堂里，暗中的、系统性的排斥却仍在以傲慢与偏见的姿态悄然上演。手握权力的成年人与权威机构没有任何借口。当一项标榜国际化的赛事在毫无解释的情况下筑起无形高墙，将一整个群体的学生拒之门外时，ISC 中的 “International” 一词只会显得无比讽刺。",
     ],
@@ -703,7 +703,7 @@ const zhHans: Dictionary = {
         "Inquiry Regarding the Silent Removal of Qualified Mainland China Student Teams from ISC27_SCC",
       templateBody: `Dear Members of the ISC High Performance Organizing Committee and the HPC-AI Advisory Council,
 
-I am writing as a member of the global HPC community to express serious concern regarding the silent removal of all four previously listed teams from Mainland China (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University) without public explanation, written notice, or due process, following a sharp drop from nine teams in 2025.
+I am writing as a member of the global HPC community to express serious concern regarding the silent removal of all four previously listed teams from Mainland China (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University) without public explanation, written notice, or due process, following a sharp drop from nine teams in 2026.
 
 [Optional: Add 1–2 personal sentences here on why fair, open participation in HPC matters to you.]
 
@@ -1017,7 +1017,7 @@ const zhHant: Dictionary = {
     ],
     confirmedFactsTitle: "已證實的事實（What is confirmed）",
     confirmedFactsItems: [
-      "2025 年，共有 9 支來自中國大陸的高校隊伍參加 ISC 學生超算競賽，其中清華大學獲得線下亞軍，北京大學奪得線上冠軍。",
+      "2026 年，共有 9 支來自中國大陸的高校隊伍參加 ISC 學生超算競賽，其中北京大學奪得線下總冠軍，清華大學獲得線上亞軍。",
       "本屆賽事中，中國大陸入圍隊伍驟降至 4 支（北京大學、清華大學、中山大學、浙江大學），絕大多數申請隊伍僅收到毫無解釋的模板拒信。",
       "就在今日，上述全部 4 支已入圍隊伍在未獲任何通知和說明的情況下，被官網靜默刪除；與此同時，賽事贊助方華為（Huawei）也被一併移出名單。",
     ],
@@ -1030,11 +1030,11 @@ const zhHant: Dictionary = {
       "我們是來自全球的現任及往屆學生超算競賽隊員、高校指導教師、高性能計算工程師、科研人員以及開放科學的支持者。我們懷著對國際超算事業的深切敬意寫下這封信，並向組委會提出明確訴求：就靜默刪除所有中國大陸參賽隊伍一事給出公開交代，並在透明、依規的審查完成前恢復相關隊伍的參賽資格——除非你們能夠依據事先規定、透明公開的賽事規則，提供確鑿、具體的書面理由。",
     section01Heading: "01 | 耀眼的超算成績值得一份公平透明的對待",
     section01Paragraphs: [
-      "多年來，中國大陸高校超算隊一直是全球 HPC 社區最具活力與奉獻精神的力量之一。他們一次次刷新性能紀錄，探索集群架構極限，慷慨地分享我們的方案與代碼，並為世界各地的科研機構與科技行業輸送了大量頂尖超算人才。就在去年，一共 9 支隊伍成功入圍比賽，清華大學奪得 ISC 線下亞軍，北京大學摘得線上冠軍。無數學生為這場比賽傾注了數月的心血與不眠之夜，只因他們相信 ISC 中「International（國際）」一詞的承諾：在這裡，決定勝負的是技術與拼搏，而不是種族與國籍。這份努力期望的不是悄無聲息的抹去，而是此刻最基本的公平。",
+      "多年來，中國大陸高校超算隊一直是全球 HPC 社區最具活力與奉獻精神的力量之一。他們一次次刷新性能紀錄，探索集群架構極限，慷慨地分享我們的方案與代碼，並為世界各地的科研機構與科技行業輸送了大量頂尖超算人才。就在今年早些時候的 ISC 2026，一共 9 支隊伍成功入圍比賽，北京大學奪得線下總冠軍，清華大學獲得線上亞軍。無數學生為這場比賽傾注了數月的心血與不眠之夜，只因他們相信 ISC 中「International（國際）」一詞的承諾：在這裡，決定勝負的是技術與拼搏，而不是種族與國籍。這份努力期望的不是悄無聲息的抹去，而是此刻最基本的公平。",
     ],
     section02Heading: "02 | 不斷蔓延的靜默排斥與隱性偏見",
     section02Paragraphs: [
-      "我們無從得知組委會閉門會議中的討論細節，但結果已擺在所有人面前：從 2025 年的 9 支隊伍，到本屆揭榜時的 4 支，再到一夜之間歸零——沒有一封告知郵件，沒有一份公開聲明，甚至沒有最基本的程序尊重。大多數落選隊伍只能面對冰冷的模板拒信手足無措，發出的質詢郵件也石沉大海。到如今，連憑藉實力突圍的清北中浙四校也在毫無波瀾中被直接刪除——沒有公開聲明，沒有通知說明，更沒有問過無數參賽師生的意見。更令人匪夷所思的是，連出資支持賽事的贊助商華為也一同被移出名單。我們原以為只有參賽學生需要經過選拔，沒想到連出資贊助科學進步的贊助方也逃不過黑箱式的資格審查。",
+      "我們無從得知組委會閉門會議中的討論細節，但結果已擺在所有人面前：從 2026 年的 9 支隊伍，到本屆揭榜時的 4 支，再到一夜之間歸零——沒有一封告知郵件，沒有一份公開聲明，甚至沒有最基本的程序尊重。大多數落選隊伍只能面對冰冷的模板拒信手足無措，發出的質詢郵件也石沉大海。到如今，連憑藉實力突圍的清北中浙四校也在毫無波瀾中被直接刪除——沒有公開聲明，沒有通知說明，更沒有問過無數參賽師生的意見。更令人匪夷所思的是，連出資支持賽事的贊助商華為也一同被移出名單。我們原以為只有參賽學生需要經過選拔，沒想到連出資贊助科學進步的贊助方也逃不過黑箱式的資格審查。",
       "更令人痛心的是，這絕非孤立事件。就在去年的 APAC-SCC 競賽中，來自中國大陸的隊伍也曾突然收到組委會通知，稱無法提供比賽算力——即便所涉及的硬件只是以遠程開發的形式短暫提供給參賽的學生——而這是公平競賽的基礎。背後的邏輯如出一轍：手無寸鐵的學生沒有反抗的籌碼，面對權利，他們成了最容易被犧牲的对象。",
       "我們無法將這種沉默與當下不斷常態化的反華、反亞裔偏見割裂開來。在 Chef Liang（梁杰財）遇襲身亡等悲劇發生後，整個社會都在高聲譴責針對亞裔與華人的仇恨與暴力；然而在科學與學術的殿堂裡，暗中的、系統性的排斥卻仍在以傲慢與偏見的姿態悄然上演。手握權力的成年人與權威機構沒有任何藉口。當一項標榜國際化的賽事在毫無解釋的情況下築起無形高牆，將一整個群體的學生拒之門外時，ISC 中的「International」一詞只會顯得無比諷刺。",
     ],
@@ -1522,7 +1522,7 @@ const en: Dictionary = {
     ],
     confirmedFactsTitle: "What is confirmed",
     confirmedFactsItems: [
-      "In 2025, 9 university teams from Mainland China competed in the ISC Student Cluster Competition, with Tsinghua University placing as on-site runner-up and Peking University winning the online championship.",
+      "In 2026, 9 university teams from Mainland China competed in the ISC Student Cluster Competition, with Peking University winning the on-site championship and Tsinghua University placing as online runner-up.",
       "For this cycle, Mainland China's accepted teams dropped sharply to 4 (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University), while most applicants received only generic rejection templates with no explanation.",
       "Today, all 4 previously listed teams were silently removed from the official website without any notice or explanation; at the same time, event sponsor Huawei was also removed from the list.",
     ],
@@ -1535,11 +1535,11 @@ const en: Dictionary = {
       "We are current and former Student Cluster Competition participants, university faculty advisors, HPC engineers, researchers, and open-science supporters from around the world. Writing with deep respect for international supercomputing, we urge the committees to provide a public explanation for the silent removal of all Mainland China teams and to reinstate them pending a transparent, rule-based review—unless you can provide concrete, written grounds based on pre-published competition rules.",
     section01Heading: "01 | Outstanding HPC Achievements Deserve Fair and Transparent Treatment",
     section01Paragraphs: [
-      "For years, university SCC teams from Mainland China have been among the most dedicated and vibrant contributors to the global HPC community. They have repeatedly broken performance records, pushed cluster architecture limits, generously shared their solutions and code, and trained top HPC talent for research institutions and industry worldwide. Just last year, 9 teams qualified, with Tsinghua University earning the ISC on-site runner-up title and Peking University winning the online championship. Countless students poured months of effort and sleepless nights into this competition because they believed in the promise of 'International' in ISC—where skill and perseverance, not race or nationality, decide the outcome. That effort deserves basic fairness, not silent erasure.",
+      "For years, university SCC teams from Mainland China have been among the most dedicated and vibrant contributors to the global HPC community. They have repeatedly broken performance records, pushed cluster architecture limits, generously shared their solutions and code, and trained top HPC talent for research institutions and industry worldwide. In ISC 2026, 9 teams qualified, with Peking University winning the on-site championship and Tsinghua University earning the online runner-up title. Countless students poured months of effort and sleepless nights into this competition because they believed in the promise of 'International' in ISC—where skill and perseverance, not race or nationality, decide the outcome. That effort deserves basic fairness, not silent erasure.",
     ],
     section02Heading: "02 | Spreading Silent Exclusion and Implicit Bias",
     section02Paragraphs: [
-      "We cannot know what was discussed behind closed doors, but the outcome is plain to see: from 9 teams in 2025, to 4 at this year's announcement, to zero overnight—without a single email, public statement, or basic procedural respect. Most rejected teams were left with cold template rejections and unanswered inquiries. Now, even the four teams that qualified on merit—Peking, Tsinghua, Sun Yat-sen, and Zhejiang—have been quietly erased without announcement, explanation, or consultation. Even more baffling, event sponsor Huawei was removed alongside them. We thought only students had to go through selection; apparently even sponsors funding scientific progress are not spared from opaque vetting.",
+      "We cannot know what was discussed behind closed doors, but the outcome is plain to see: from 9 teams in 2026, to 4 at this year's announcement, to zero overnight—without a single email, public statement, or basic procedural respect. Most rejected teams were left with cold template rejections and unanswered inquiries. Now, even the four teams that qualified on merit—Peking, Tsinghua, Sun Yat-sen, and Zhejiang—have been quietly erased without announcement, explanation, or consultation. Even more baffling, event sponsor Huawei was removed alongside them. We thought only students had to go through selection; apparently even sponsors funding scientific progress are not spared from opaque vetting.",
       "Worse still, this is not an isolated incident. In last year's APAC-SCC, Mainland China teams were abruptly told that competition compute could not be provided—even though the hardware was only briefly accessed remotely for development—undermining the very basis of fair play. The underlying logic is the same: unrepresented students have no leverage, making them the easiest target to sacrifice.",
       "We cannot separate this silence from the growing normalization of anti-Chinese and anti-Asian bias. After tragedies like the fatal attack on Chef Liang, society rightly condemned hate and violence against Asian and Chinese people; yet within science and academia, quiet, systemic exclusion continues under the guise of arrogance and prejudice. Adults and institutions in power have no excuse. When an international competition builds invisible walls without explanation to shut out an entire group of students, the word 'International' in ISC rings hollow.",
     ],

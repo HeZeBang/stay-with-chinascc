@@ -189,7 +189,7 @@ async function seedInitialData(sql: SqlClient): Promise<void> {
       level: "svp_vp",
       titleOrg: "高校超算竞赛指导教师 · 清华大学",
       message:
-        "从 2025 年 9 支中国大陆高校队伍参赛到今年入围名单被静默删除，没有任何正式说明无法让人信服。请公开规则依据。",
+        "从 2026 年 9 支中国大陆高校队伍参赛到本届入围名单被静默删除，没有任何正式说明无法让人信服。请公开规则依据。",
       featuredOrder: 99,
       createdAt: "2026-12-16T08:25:00.000Z",
     },
