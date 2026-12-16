@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, JetBrains_Mono, Saira } from "next/font/google";
+import { CAMPAIGN_CONFIG } from "@/config/campaign";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -24,9 +25,24 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(CAMPAIGN_CONFIG.siteUrl),
   title: "致 ISC 与 HPC-AI 咨询委员会公开信 | Stay with ChinaSCC",
   description:
     "呼吁 ISC 学生超算竞赛及 HPC-AI 咨询委员会就静默删除中国大陆入围队伍给出公开说明，保障所有参赛学生享有公平、无歧视的竞赛环境。",
+  openGraph: {
+    title: "致 ISC 与 HPC-AI 咨询委员会公开信 | Stay with ChinaSCC",
+    description:
+      "Calling on ISC & HPCAC for due process, transparent rules, and a fair, non-discriminatory competition for all students.",
+    url: CAMPAIGN_CONFIG.siteUrl,
+    siteName: "Stay with ChinaSCC",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "An Open Letter to ISC & HPCAC | Stay with ChinaSCC",
+    description:
+      "Calling on ISC & HPCAC for due process, transparent rules, and a fair, non-discriminatory competition for all students.",
+  },
 };
 
 export default function RootLayout({
