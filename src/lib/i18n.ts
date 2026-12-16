@@ -230,6 +230,7 @@ export interface Dictionary {
       writeBoard: string;
       contact: string;
       privacy: string;
+      openSource: string;
     };
   };
   subpages: {
@@ -662,6 +663,7 @@ const zhHans: Dictionary = {
       writeBoard: "致信组委会",
       contact: "联系发起人",
       privacy: "隐私与撤回",
+      openSource: "开源仓库 · 欢迎参与维护",
     },
   },
   subpages: {
@@ -1170,6 +1172,7 @@ const zhHant: Dictionary = {
       writeBoard: "致信組委會",
       contact: "聯繫發起人",
       privacy: "隱私與撤回",
+      openSource: "開源倉庫 · 歡迎參與維護",
     },
   },
   subpages: {
@@ -1662,6 +1665,7 @@ const en: Dictionary = {
       writeBoard: "Write to Committee",
       contact: "Contact",
       privacy: "Privacy & Withdraw",
+      openSource: "Open Source · Contribute",
     },
   },
   subpages: {

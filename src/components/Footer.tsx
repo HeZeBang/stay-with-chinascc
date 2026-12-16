@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaGithub } from "react-icons/fa6";
 import { CAMPAIGN_CONFIG } from "@/config/campaign";
 import { getDictionary, type Locale } from "@/lib/i18n";
 
@@ -45,6 +46,15 @@ export function Footer({ locale }: { locale: Locale }) {
           <Link href={`/privacy${q}`} className="hover:text-[#c89600] transition-colors">
             {dict.footer.links.privacy}
           </Link>
+          <a
+            href={CAMPAIGN_CONFIG.repoUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 hover:text-[#c89600] transition-colors"
+          >
+            <FaGithub className="w-3.5 h-3.5" />
+            {dict.footer.links.openSource}
+          </a>
         </nav>
       </div>
     </footer>

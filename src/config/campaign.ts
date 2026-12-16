@@ -34,6 +34,7 @@ export const CAMPAIGN_CONFIG = {
   handle: "@StayWithChinaSCC",
   hashtags: "#StayWithChinaSCC #ISC27_SCC #StudentClusterCompetition",
   siteUrl: "https://staywithchinascc.org",
+  repoUrl: "https://github.com/HeZeBang/stay-with-chinascc",
   /** Baseline target for community participation progress bar */
   organizationTotalHeadcount: 1000,
   /** Set to true if you want new signatures to wait for /admin approval before appearing publicly */
