@@ -759,7 +759,13 @@ export async function listAdminSignatures(
 
 export async function updateSignatureStatus(
   id: number,
-  updates: { status?: SignatureStatus; featuredOrder?: number }
+  updates: {
+    status?: SignatureStatus;
+    featuredOrder?: number;
+    showPublicly?: boolean;
+    showMessage?: boolean;
+    showRoleBadge?: boolean;
+  }
 ): Promise<boolean> {
   const sql = await ensureDb();
   const sets: string[] = [];
@@ -772,6 +778,21 @@ export async function updateSignatureStatus(
   if (typeof updates.featuredOrder === "number") {
     args.push(updates.featuredOrder);
     sets.push(`featured_order = $${args.length}`);
+  }
+  if (typeof updates.showPublicly === "boolean") {
+    args.push(updates.showPublicly);
+    sets.push(`show_publicly = $${args.length}`);
+    if (!updates.showPublicly) {
+      sets.push(`show_message = FALSE`);
+    }
+  }
+  if (typeof updates.showMessage === "boolean") {
+    args.push(updates.showMessage);
+    sets.push(`show_message = $${args.length}`);
+  }
+  if (typeof updates.showRoleBadge === "boolean") {
+    args.push(updates.showRoleBadge);
+    sets.push(`show_role_badge = $${args.length}`);
   }
   if (sets.length === 0) return false;
 

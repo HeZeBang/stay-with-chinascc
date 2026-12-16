@@ -41,8 +41,22 @@ export async function PATCH(
       : undefined;
   const featuredOrder =
     typeof record.featuredOrder === "number" ? record.featuredOrder : undefined;
+  const showPublicly =
+    typeof record.showPublicly === "boolean" ? record.showPublicly : undefined;
+  const showMessage =
+    typeof record.showMessage === "boolean" ? record.showMessage : undefined;
+  const showRoleBadge =
+    typeof record.showRoleBadge === "boolean"
+      ? record.showRoleBadge
+      : undefined;
 
-  const ok = await updateSignatureStatus(numId, { status, featuredOrder });
+  const ok = await updateSignatureStatus(numId, {
+    status,
+    featuredOrder,
+    showPublicly,
+    showMessage,
+    showRoleBadge,
+  });
   if (!ok) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

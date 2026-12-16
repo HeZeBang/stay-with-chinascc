@@ -126,7 +126,13 @@ function AdminContent() {
 
   const updateSig = async (
     id: number,
-    payload: { status?: SignatureStatus; featuredOrder?: number }
+    payload: {
+      status?: SignatureStatus;
+      featuredOrder?: number;
+      showPublicly?: boolean;
+      showMessage?: boolean;
+      showRoleBadge?: boolean;
+    }
   ) => {
     await fetch(`/api/admin/signatures/${id}`, {
       method: "PATCH",
@@ -418,15 +424,62 @@ AUTH_SECRET=random_long_secret`}
                             <span className="text-[#5c5b61]">
                               {adm.fields.privacy}
                             </span>
-                            <span className="text-[#2b2a2e]">
-                              {adm.fields.publicName}:
-                              {sig.showPublicly ? adm.fields.yes : adm.fields.no} ·{" "}
-                              {adm.fields.publicMsg}:
-                              {sig.showMessage ? adm.fields.yes : adm.fields.no} ·{" "}
-                              {adm.fields.showBadge}:
-                              {sig.showRoleBadge ? adm.fields.yes : adm.fields.no} ·{" "}
-                              {adm.fields.agreed}:
-                              {sig.agreeTerms ? adm.fields.yes : adm.fields.no}
+                            <span className="inline-flex flex-wrap items-center gap-1.5 text-[#2b2a2e]">
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateSig(sig.id, {
+                                    showPublicly: !sig.showPublicly,
+                                  })
+                                }
+                                className={`px-1.5 py-0.5 text-[11px] rounded-sm border cursor-pointer transition-colors ${
+                                  sig.showPublicly
+                                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20"
+                                    : "border-black/15 bg-white text-[#5c5b61] hover:border-black/30"
+                                }`}
+                              >
+                                {adm.fields.publicName}:{" "}
+                                {sig.showPublicly ? adm.fields.yes : adm.fields.no}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateSig(sig.id, {
+                                    showPublicly: sig.showMessage
+                                      ? sig.showPublicly
+                                      : true,
+                                    showMessage: !sig.showMessage,
+                                  })
+                                }
+                                className={`px-1.5 py-0.5 text-[11px] rounded-sm border cursor-pointer transition-colors ${
+                                  sig.showMessage
+                                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20"
+                                    : "border-black/15 bg-white text-[#5c5b61] hover:border-black/30"
+                                }`}
+                              >
+                                {adm.fields.publicMsg}:{" "}
+                                {sig.showMessage ? adm.fields.yes : adm.fields.no}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  updateSig(sig.id, {
+                                    showRoleBadge: !sig.showRoleBadge,
+                                  })
+                                }
+                                className={`px-1.5 py-0.5 text-[11px] rounded-sm border cursor-pointer transition-colors ${
+                                  sig.showRoleBadge
+                                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20"
+                                    : "border-black/15 bg-white text-[#5c5b61] hover:border-black/30"
+                                }`}
+                              >
+                                {adm.fields.showBadge}:{" "}
+                                {sig.showRoleBadge ? adm.fields.yes : adm.fields.no}
+                              </button>
+                              <span className="text-[11px] text-[#5c5b61] ml-1">
+                                {adm.fields.agreed}:{" "}
+                                {sig.agreeTerms ? adm.fields.yes : adm.fields.no}
+                              </span>
                             </span>
                           </div>
                           <div>
