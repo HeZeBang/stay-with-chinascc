@@ -8,7 +8,7 @@ export async function GET() {
   try {
     const stats = await getStats(CAMPAIGN_CONFIG.organizationTotalHeadcount);
     return NextResponse.json(stats, {
-      headers: { "Cache-Control": "no-store" },
+      headers: { "Cache-Control": "public, s-maxage=5, stale-while-revalidate=30" },
     });
   } catch (err) {
     console.error("GET /api/stats error:", err);
