@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { addContactMessage } from "@/lib/db";
+import { sendContactNotification } from "@/lib/resend";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -39,6 +40,17 @@ export async function POST(request: NextRequest) {
 
   try {
     const created = await addContactMessage({ name, replyEmail, subject, message });
+    try {
+      await sendContactNotification({
+        name,
+        replyEmail,
+        subject,
+        message,
+        contactId: created.id,
+      });
+    } catch (err) {
+      console.error("POST /api/contact notification email error:", err);
+    }
     return NextResponse.json({ success: true, id: created.id }, { status: 201 });
   } catch (err) {
     console.error("POST /api/contact error:", err);
