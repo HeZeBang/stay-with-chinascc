@@ -40,6 +40,7 @@ export default async function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
+          background: "#0d0d10",
           color: "#ffffff",
           padding: "52px 64px",
           fontFamily: "Archivo",
@@ -153,8 +154,8 @@ export default async function OpenGraphImage() {
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              background: "#222128",
-              border: "2px solid rgba(255, 204, 0, 0.55)",
+              background: "#16161b",
+              border: "2px solid rgba(255, 204, 0, 0.65)",
               borderRadius: 10,
               padding: "32px 24px",
               gap: 10,
@@ -206,10 +207,21 @@ export default async function OpenGraphImage() {
             color: "#a7a5b3",
           }}
         >
-          <span>Science belongs to all humanity.</span>
-          <span style={{ color: "#ffcc00", fontWeight: 900 }}>
-            staywithchinascc.org
-          </span>
+          <span>Science belongs to all humanity · staywithchinascc.org</span>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              padding: "10px 22px",
+              background: "#ffcc00",
+              color: "#121216",
+              fontSize: 20,
+              fontWeight: 900,
+              borderRadius: 6,
+            }}
+          >
+            SIGN THE OPEN LETTER →
+          </div>
         </div>
       </div>
     ),
