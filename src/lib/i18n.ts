@@ -199,6 +199,10 @@ export interface Dictionary {
     copyCode: string;
     copied: string;
     signAnother: string;
+    downloadCode: string;
+    localSavedNotice: string;
+    clearLocalCode: string;
+    localClearedNotice: string;
     roles: Record<RoleId, string>;
   };
   press: {
@@ -277,6 +281,10 @@ export interface Dictionary {
       unsubscribeEmailLabel: string;
       unsubscribeBtn: string;
       unsubscribeSuccess: string;
+      localLoadedNotice: string;
+      downloadCode: string;
+      clearLocalCode: string;
+      localClearedNotice: string;
     };
   };
   errors: {
@@ -598,6 +606,11 @@ const zhHans: Dictionary = {
     copyCode: "复制代码",
     copied: "已复制",
     signAnother: "返回继续浏览",
+    downloadCode: "下载保存",
+    localSavedNotice:
+      "已自动将您的邮箱与撤回代码保存在当前浏览器的本地存储（localStorage）中，前往「隐私与撤回」页面时将自动填充。",
+    clearLocalCode: "清除本地缓存",
+    localClearedNotice: "已从当前浏览器的本地存储中清除撤回代码。",
     roles: {
       competitor: "超算竞赛参与者",
       students: "在校学生",
@@ -775,6 +788,11 @@ Sincerely,
       unsubscribeEmailLabel: "订阅时使用的电子邮箱",
       unsubscribeBtn: "退订进展邮件",
       unsubscribeSuccess: "已成功退订，您的邮箱已从进展订阅列表中移除。",
+      localLoadedNotice:
+        "已从当前浏览器的本地存储（localStorage）中自动读取您上次保存的邮箱与撤回代码。",
+      downloadCode: "下载保存",
+      clearLocalCode: "清除本地缓存",
+      localClearedNotice: "已从当前浏览器的本地存储中清除撤回代码。",
     },
   },
   errors: {
@@ -1096,6 +1114,11 @@ const zhHant: Dictionary = {
     copyCode: "複製代碼",
     copied: "已複製",
     signAnother: "返回繼續瀏覽",
+    downloadCode: "下載保存",
+    localSavedNotice:
+      "已自動將您的郵箱與撤回代碼保存在當前瀏覽器的本地存儲（localStorage）中，前往「隱私與撤回」頁面時將自動填充。",
+    clearLocalCode: "清除本地緩存",
+    localClearedNotice: "已從當前瀏覽器的本地存儲中清除撤回代碼。",
     roles: {
       competitor: "超算競賽參與者",
       students: "在校學生",
@@ -1257,6 +1280,11 @@ const zhHant: Dictionary = {
       unsubscribeEmailLabel: "訂閱時使用的電子郵箱",
       unsubscribeBtn: "退訂進展郵件",
       unsubscribeSuccess: "已成功退訂，您的郵箱已從進展訂閱列表中移除。",
+      localLoadedNotice:
+        "已從當前瀏覽器的本地存儲（localStorage）中自動讀取您上次保存的郵箱與撤回代碼。",
+      downloadCode: "下載保存",
+      clearLocalCode: "清除本地緩存",
+      localClearedNotice: "已從當前瀏覽器的本地存儲中清除撤回代碼。",
     },
   },
   errors: {
@@ -1578,6 +1606,11 @@ const en: Dictionary = {
     copyCode: "Copy Code",
     copied: "Copied",
     signAnother: "Back to Page",
+    downloadCode: "Download Code",
+    localSavedNotice:
+      "Your email and withdrawal code have been automatically saved to this browser's localStorage and will auto-fill on the Privacy & Withdrawal page.",
+    clearLocalCode: "Clear Local Cache",
+    localClearedNotice: "Withdrawal code cleared from this browser's localStorage.",
     roles: {
       competitor: "SCC Competitor",
       students: "Current Student",
@@ -1739,6 +1772,11 @@ const en: Dictionary = {
       unsubscribeEmailLabel: "Subscribed Email Address",
       unsubscribeBtn: "Unsubscribe",
       unsubscribeSuccess: "You have been unsubscribed and your email has been removed.",
+      localLoadedNotice:
+        "Automatically loaded your previously saved email and withdrawal code from this browser's localStorage.",
+      downloadCode: "Download Code",
+      clearLocalCode: "Clear Local Cache",
+      localClearedNotice: "Withdrawal code cleared from this browser's localStorage.",
     },
   },
   errors: {

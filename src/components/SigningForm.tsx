@@ -2,10 +2,21 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Check, ChevronRight, Copy, ShieldCheck } from "lucide-react";
+import {
+  Check,
+  ChevronRight,
+  Copy,
+  Download,
+  ShieldCheck,
+  Trash2,
+} from "lucide-react";
 import { CAMPAIGN_CONFIG, type LevelId, type RoleId } from "@/config/campaign";
 import { getDictionary, type Locale } from "@/lib/i18n";
-
+import {
+  clearWithdrawalRecord,
+  downloadWithdrawalCodeFile,
+  saveWithdrawalRecord,
+} from "@/lib/withdrawalStorage";
 interface SigningFormProps {
   locale: Locale;
   onSigned: () => void;
@@ -31,11 +42,13 @@ export function SigningForm({ locale, onSigned }: SigningFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<{
+    email: string;
     withdrawalCode: string;
     status: "approved" | "pending";
   } | null>(null);
   const [copied, setCopied] = useState(false);
-
+  const [savedToLocal, setSavedToLocal] = useState(false);
+  const [localCleared, setLocalCleared] = useState(false);
   const isClosed = CAMPAIGN_CONFIG.signingClosed;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -68,13 +81,19 @@ export function SigningForm({ locale, onSigned }: SigningFormProps) {
         return;
       }
 
+      const trimmedEmail = email.trim();
+      const saved = saveWithdrawalRecord(trimmedEmail, data.withdrawalCode);
+      setSavedToLocal(saved);
+      setLocalCleared(false);
       setResult({
+        email: trimmedEmail,
         withdrawalCode: data.withdrawalCode,
         status: data.status,
       });
       onSigned();
     } catch {
       setError(dict.errors.networkError);
+    } finally {
       setSubmitting(false);
     }
   };
@@ -87,8 +106,21 @@ export function SigningForm({ locale, onSigned }: SigningFormProps) {
     });
   };
 
+  const handleDownloadCode = () => {
+    if (!result?.withdrawalCode) return;
+    downloadWithdrawalCodeFile(result.email, result.withdrawalCode);
+  };
+
+  const handleClearLocal = () => {
+    clearWithdrawalRecord();
+    setSavedToLocal(false);
+    setLocalCleared(true);
+  };
+
   const resetForm = () => {
     setResult(null);
+    setSavedToLocal(false);
+    setLocalCleared(false);
     setFullName("");
     setEmail("");
     setTitleOrg("");
@@ -167,28 +199,58 @@ export function SigningForm({ locale, onSigned }: SigningFormProps) {
                   <div className="text-xs font-mono-tech text-[#c89600] uppercase tracking-wider">
                     {dict.signForm.withdrawalCodeLabel}
                   </div>
-                  <div className="flex items-center justify-between gap-3">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <code className="font-mono-tech text-lg sm:text-xl font-bold tracking-widest text-[#2b2a2e]">
                       {result.withdrawalCode}
                     </code>
-                    <button
-                      type="button"
-                      onClick={handleCopyCode}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#ffcc00]/60 text-[#c89600] hover:bg-[#ffcc00]/15 rounded-sm cursor-pointer"
-                    >
-                      {copied ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          {dict.signForm.copied}
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          {dict.signForm.copyCode}
-                        </>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleCopyCode}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-[#ffcc00]/60 text-[#c89600] hover:bg-[#ffcc00]/15 rounded-sm cursor-pointer"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            {dict.signForm.copied}
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            {dict.signForm.copyCode}
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleDownloadCode}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-black/15 text-[#2b2a2e] hover:bg-black/5 rounded-sm cursor-pointer"
+                      >
+                        <Download className="w-3.5 h-3.5" />
+                        {dict.signForm.downloadCode}
+                      </button>
+                      {savedToLocal && (
+                        <button
+                          type="button"
+                          onClick={handleClearLocal}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs border border-red-500/30 text-red-600 hover:bg-red-500/10 rounded-sm cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                          {dict.signForm.clearLocalCode}
+                        </button>
                       )}
-                    </button>
+                    </div>
                   </div>
+                  {savedToLocal && (
+                    <div className="text-xs text-[#2b2a2e] bg-[#ffcc00]/15 border border-[#ffcc00]/50 px-3 py-2 rounded-sm">
+                      {dict.signForm.localSavedNotice}
+                    </div>
+                  )}
+                  {localCleared && (
+                    <div className="text-xs text-[#5c5b61] bg-[#f4f4f6] border border-black/10 px-3 py-2 rounded-sm">
+                      {dict.signForm.localClearedNotice}
+                    </div>
+                  )}
                   <p className="text-xs text-[#5c5b61] leading-relaxed">
                     {dict.signForm.withdrawalCodeHelp}{" "}
                     <Link

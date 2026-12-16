@@ -1,12 +1,16 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { Trash2, CheckCircle2 } from "lucide-react";
+import { Trash2, CheckCircle2, Download } from "lucide-react";
 import { getDictionary, resolveLocale } from "@/lib/i18n";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-
+import {
+  clearWithdrawalRecord,
+  downloadWithdrawalCodeFile,
+  loadWithdrawalRecord,
+} from "@/lib/withdrawalStorage";
 function PrivacyContent() {
   const searchParams = useSearchParams();
   const locale = resolveLocale(searchParams.get("lang"));
@@ -22,6 +26,28 @@ function PrivacyContent() {
   const [unsubLoading, setUnsubLoading] = useState(false);
   const [unsubError, setUnsubError] = useState<string | null>(null);
   const [unsubscribed, setUnsubscribed] = useState(false);
+  const [hasLocalRecord, setHasLocalRecord] = useState(false);
+  const [localCleared, setLocalCleared] = useState(false);
+
+  useEffect(() => {
+    const stored = loadWithdrawalRecord();
+    if (stored) {
+      setEmail(stored.email);
+      setWithdrawalCode(stored.withdrawalCode);
+      setHasLocalRecord(true);
+    }
+  }, []);
+
+  const handleClearLocal = () => {
+    clearWithdrawalRecord();
+    setHasLocalRecord(false);
+    setLocalCleared(true);
+  };
+
+  const handleDownloadSaved = () => {
+    if (!email || !withdrawalCode) return;
+    downloadWithdrawalCodeFile(email, withdrawalCode);
+  };
 
   const handleWithdraw = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,6 +65,8 @@ function PrivacyContent() {
         setError(data.error || dict.errors.withdrawFailed);
         return;
       }
+      clearWithdrawalRecord();
+      setHasLocalRecord(false);
       setWithdrawn(true);
       setEmail("");
       setWithdrawalCode("");
@@ -126,6 +154,36 @@ function PrivacyContent() {
                 <span>{pp.withdrawSuccess}</span>
               </div>
             )}
+            {hasLocalRecord && (
+              <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-white border border-[#ffcc00]/60 text-xs text-[#2b2a2e] rounded-sm">
+                <span>{pp.localLoadedNotice}</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadSaved}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-black/15 hover:bg-black/5 rounded-sm cursor-pointer"
+                  >
+                    <Download className="w-3 h-3" />
+                    {pp.downloadCode}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleClearLocal}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 border border-red-500/30 text-red-600 hover:bg-red-500/10 rounded-sm cursor-pointer"
+                  >
+                    <Trash2 className="w-3 h-3" />
+                    {pp.clearLocalCode}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {localCleared && (
+              <div className="p-3 bg-white border border-black/10 text-xs text-[#5c5b61] rounded-sm">
+                {pp.localClearedNotice}
+              </div>
+            )}
+
 
             <form
               onSubmit={handleWithdraw}
