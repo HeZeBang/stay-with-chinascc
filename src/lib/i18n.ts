@@ -498,7 +498,7 @@ const zhHans: Dictionary = {
     confirmedFactsItems: [
       "2026 年，共有 9 支来自中国大陆的高校队伍参加 ISC 学生超算竞赛，其中北京大学夺得线下总冠军，清华大学获得线上亚军。",
       "本届赛事中，中国大陆入围队伍骤降至 4 支（北京大学、清华大学、中山大学、浙江大学），绝大多数申请队伍仅收到毫无解释的模板拒信。",
-      "就在今日，上述全部 4 支已入围队伍在未获任何通知和说明的情况下，被官网静默删除；与此同时，赛事赞助方华为（Huawei）也被一并移出名单。",
+      "就在昨日（12月15日），上述全部 4 支已入围队伍突然收到组委会发来的模糊模板邮件，称“经进一步考虑，不再接受其参赛”，却未给出任何具体原因或规则依据；与此同时，这 4 支队伍与赛事赞助方华为（Huawei）在没有任何公开说明的情况下被官网静默移除。",
     ],
     confirmedFactsLink: "查看 Wayback Machine 网页前后对比快照",
     beliefTitle: "我们的立场（What this campaign believes）",
@@ -513,7 +513,7 @@ const zhHans: Dictionary = {
     ],
     section02Heading: "02 | 不断蔓延的静默排斥与隐性偏见",
     section02Paragraphs: [
-      "我们无从得知组委会闭门会议中的讨论细节，但结果已摆在所有人面前：从 2026 年的 9 支队伍，到本届揭榜时的 4 支，再到一夜之间归零——没有一封告知邮件，没有一份公开声明，甚至没有最基本的程序尊重。大多数落选队伍只能面对冰冷的模板拒信手足无措，发出的质询邮件也石沉大海。到如今，连凭借实力突围的清北中浙四校也在毫无波澜中被直接删除——没有公开声明，没有通知说明，更没有问过无数参赛师生的意见。更令人匪夷所思的是，连出资支持赛事的赞助商华为也一同被移出名单。我们原以为只有参赛学生需要经过选拔，没想到连出资赞助科学进步的赞助方也逃不过黑箱式的资格审查。",
+      "我们无从得知组委会闭门会议中的讨论细节，但结果已摆在所有人面前：从 2026 年的 9 支队伍，到本届揭榜时的 4 支，再到一夜之间归零——没有具体理由，没有规则依据，没有一份公开声明，甚至没有最基本的程序尊重。大多数落选队伍只能面对冰冷的模板拒信手足无措，发出的质询邮件也石沉大海。到如今，连已经正式入围并参加赛前会议的清北中浙四校，也只收到一封“经进一步考虑不再接受参赛”的空洞模板邮件，便在毫无公开说明的情况下被官网直接移除——既没有原因解释，也没有申辩渠道，更没有听取无数参赛师生的意见。更令人匪夷所思的是，连出资支持赛事的赞助商华为也一同被移出名单。我们原以为只有参赛学生需要经过选拔，没想到连出资赞助科学进步的赞助方也逃不过黑箱式的资格审查。",
       "更令人痛心的是，这绝非孤立事件。就在去年的 APAC-SCC 竞赛中，来自中国大陆的队伍也曾突然收到组委会通知，称无法提供比赛算力——即便所涉及的硬件只是以远程开发的形式短暂提供给参赛的学生——而这是公平竞赛的基础。背后的逻辑如出一辙：手无寸铁的学生没有反抗的筹码，面对权利，他们成了最容易被牺牲的对象。",
       "我们无法将这种沉默与当下不断常态化的反华、反亚裔偏见割裂开来。在 Chef Liang（梁杰财）遇袭身亡等悲剧发生后，整个社会都在高声谴责针对亚裔与华人的仇恨与暴力；然而在科学与学术的殿堂里，暗中的、系统性的排斥却仍在以傲慢与偏见的姿态悄然上演。手握权力的成年人与权威机构没有任何借口。当一项标榜国际化的赛事在毫无解释的情况下筑起无形高墙，将一整个群体的学生拒之门外时，ISC 中的 “International” 一词只会显得无比讽刺。",
     ],
@@ -703,11 +703,11 @@ const zhHans: Dictionary = {
         "Inquiry Regarding the Silent Removal of Qualified Mainland China Student Teams from ISC27_SCC",
       templateBody: `Dear Members of the ISC High Performance Organizing Committee and the HPC-AI Advisory Council,
 
-I am writing as a member of the global HPC community to express serious concern regarding the silent removal of all four previously listed teams from Mainland China (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University) without public explanation, written notice, or due process, following a sharp drop from nine teams in 2026.
+I am writing as a member of the global HPC community to express serious concern regarding the abrupt withdrawal and removal of all four previously listed teams from Mainland China (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University) from the official website—supported only by a vague form email offering no specific reason, without public explanation, rule-based justification, or due process, following a sharp drop from nine teams in 2026.
 
 [Optional: Add 1–2 personal sentences here on why fair, open participation in HPC matters to you.]
 
-While I recognize that international events must navigate complex legal and operational requirements, compliance cannot justify silence. Students who dedicate months of work to supercomputing and open science—including last year's on-site champions and online runners-up—deserve due process, not unannounced erasure.
+While I recognize that international events must navigate complex legal and operational requirements, compliance cannot justify silence. Students who dedicate months of work to supercomputing and open science—including last year's on-site champions and online runners-up—deserve due process, not unexplained erasure.
 
 I respectfully urge the committees to:
 1. Clarify the exact published competition rules or compliance grounds behind this removal, or reinstate the affected teams while an open review takes place.
@@ -1019,7 +1019,7 @@ const zhHant: Dictionary = {
     confirmedFactsItems: [
       "2026 年，共有 9 支來自中國大陸的高校隊伍參加 ISC 學生超算競賽，其中北京大學奪得線下總冠軍，清華大學獲得線上亞軍。",
       "本屆賽事中，中國大陸入圍隊伍驟降至 4 支（北京大學、清華大學、中山大學、浙江大學），絕大多數申請隊伍僅收到毫無解釋的模板拒信。",
-      "就在今日，上述全部 4 支已入圍隊伍在未獲任何通知和說明的情況下，被官網靜默刪除；與此同時，賽事贊助方華為（Huawei）也被一併移出名單。",
+      "就在昨日（12月15日），上述全部 4 支已入圍隊伍突然收到組委會發來的模糊模板郵件，稱「經進一步考慮，不再接受其參賽」，卻未給出任何具體原因或規則依據；與此同時，這 4 支隊伍與賽事贊助方華為（Huawei）在沒有任何公開說明的情況下被官網靜默移除。",
     ],
     confirmedFactsLink: "查看 Wayback Machine 網頁前後對比快照",
     beliefTitle: "我們的立場（What this campaign believes）",
@@ -1034,7 +1034,7 @@ const zhHant: Dictionary = {
     ],
     section02Heading: "02 | 不斷蔓延的靜默排斥與隱性偏見",
     section02Paragraphs: [
-      "我們無從得知組委會閉門會議中的討論細節，但結果已擺在所有人面前：從 2026 年的 9 支隊伍，到本屆揭榜時的 4 支，再到一夜之間歸零——沒有一封告知郵件，沒有一份公開聲明，甚至沒有最基本的程序尊重。大多數落選隊伍只能面對冰冷的模板拒信手足無措，發出的質詢郵件也石沉大海。到如今，連憑藉實力突圍的清北中浙四校也在毫無波瀾中被直接刪除——沒有公開聲明，沒有通知說明，更沒有問過無數參賽師生的意見。更令人匪夷所思的是，連出資支持賽事的贊助商華為也一同被移出名單。我們原以為只有參賽學生需要經過選拔，沒想到連出資贊助科學進步的贊助方也逃不過黑箱式的資格審查。",
+      "我們無從得知組委會閉門會議中的討論細節，但結果已擺在所有人面前：從 2026 年的 9 支隊伍，到本屆揭榜時的 4 支，再到一夜之間歸零——沒有具體理由，沒有規則依據，沒有一份公開聲明，甚至沒有最基本的程序尊重。大多數落選隊伍只能面對冰冷的模板拒信手足無措，發出的質詢郵件也石沉大海。到如今，連已經正式入圍並參加賽前會議的清北中浙四校，也只收到一封「經進一步考慮不再接受參賽」的空洞模板郵件，便在毫無公開說明的情況下被官網直接移除——既沒有原因解釋，也沒有申辯渠道，更沒有聽取無數參賽師生的意見。更令人匪夷所思的是，連出資支持賽事的贊助商華為也一同被移出名單。我們原以為只有參賽學生需要經過選拔，沒想到連出資贊助科學進步的贊助方也逃不過黑箱式的資格審查。",
       "更令人痛心的是，這絕非孤立事件。就在去年的 APAC-SCC 競賽中，來自中國大陸的隊伍也曾突然收到組委會通知，稱無法提供比賽算力——即便所涉及的硬件只是以遠程開發的形式短暫提供給參賽的學生——而這是公平競賽的基礎。背後的邏輯如出一轍：手無寸鐵的學生沒有反抗的籌碼，面對權利，他們成了最容易被犧牲的对象。",
       "我們無法將這種沉默與當下不斷常態化的反華、反亞裔偏見割裂開來。在 Chef Liang（梁杰財）遇襲身亡等悲劇發生後，整個社會都在高聲譴責針對亞裔與華人的仇恨與暴力；然而在科學與學術的殿堂裡，暗中的、系統性的排斥卻仍在以傲慢與偏見的姿態悄然上演。手握權力的成年人與權威機構沒有任何藉口。當一項標榜國際化的賽事在毫無解釋的情況下築起無形高牆，將一整個群體的學生拒之門外時，ISC 中的「International」一詞只會顯得無比諷刺。",
     ],
@@ -1524,7 +1524,7 @@ const en: Dictionary = {
     confirmedFactsItems: [
       "In 2026, 9 university teams from Mainland China competed in the ISC Student Cluster Competition, with Peking University winning the on-site championship and Tsinghua University placing as online runner-up.",
       "For this cycle, Mainland China's accepted teams dropped sharply to 4 (Peking University, Tsinghua University, Sun Yat-sen University, and Zhejiang University), while most applicants received only generic rejection templates with no explanation.",
-      "Today, all 4 previously listed teams were silently removed from the official website without any notice or explanation; at the same time, event sponsor Huawei was also removed from the list.",
+      "Yesterday (December 15), all 4 previously listed teams abruptly received a vague form email from the organizers stating only that \"after further consideration, unfortunately, we can no longer accept your participation,\" without any reason or rule-based grounds; at the same time, all 4 teams and event sponsor Huawei were silently removed from the official website without any public explanation.",
     ],
     confirmedFactsLink: "View Wayback Machine before-and-after snapshots",
     beliefTitle: "What this campaign believes",
@@ -1539,7 +1539,7 @@ const en: Dictionary = {
     ],
     section02Heading: "02 | Spreading Silent Exclusion and Implicit Bias",
     section02Paragraphs: [
-      "We cannot know what was discussed behind closed doors, but the outcome is plain to see: from 9 teams in 2026, to 4 at this year's announcement, to zero overnight—without a single email, public statement, or basic procedural respect. Most rejected teams were left with cold template rejections and unanswered inquiries. Now, even the four teams that qualified on merit—Peking, Tsinghua, Sun Yat-sen, and Zhejiang—have been quietly erased without announcement, explanation, or consultation. Even more baffling, event sponsor Huawei was removed alongside them. We thought only students had to go through selection; apparently even sponsors funding scientific progress are not spared from opaque vetting.",
+      "We cannot know what was discussed behind closed doors, but the outcome is plain to see: from 9 teams in 2026, to 4 at this year's announcement, to zero overnight—without a single specific reason, rule-based justification, public statement, or basic procedural respect. Most rejected teams were left with cold template rejections and unanswered inquiries. Now, even the four teams that had already qualified and attended the pre-competition briefing—Peking, Tsinghua, Sun Yat-sen, and Zhejiang—received nothing more than a hollow form email stating that their participation could \"no longer be accepted after further consideration,\" before being quietly erased from the official site without public explanation, appeal channel, or consultation. Even more baffling, event sponsor Huawei was removed alongside them. We thought only students had to go through selection; apparently even sponsors funding scientific progress are not spared from opaque vetting.",
       "Worse still, this is not an isolated incident. In last year's APAC-SCC, Mainland China teams were abruptly told that competition compute could not be provided—even though the hardware was only briefly accessed remotely for development—undermining the very basis of fair play. The underlying logic is the same: unrepresented students have no leverage, making them the easiest target to sacrifice.",
       "We cannot separate this silence from the growing normalization of anti-Chinese and anti-Asian bias. After tragedies like the fatal attack on Chef Liang, society rightly condemned hate and violence against Asian and Chinese people; yet within science and academia, quiet, systemic exclusion continues under the guise of arrogance and prejudice. Adults and institutions in power have no excuse. When an international competition builds invisible walls without explanation to shut out an entire group of students, the word 'International' in ISC rings hollow.",
     ],
