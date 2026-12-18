@@ -214,6 +214,7 @@ export interface Dictionary {
     sentencePrefix: string;
     sentenceSuffix: string;
     affiliationPlaceholder: string;
+    affiliationGhostPrefix: string;
     affiliationExamples: string[];
     defaultAffiliation: string;
     signatureLabel: string;
@@ -665,12 +666,12 @@ const zhHans: Dictionary = {
     sentencePrefix: "我是/我来自",
     sentenceSuffix: "，我发声支持中国超算队！",
     affiliationPlaceholder: "xx 大学 / xx 公司 / 超算队成员 / IT 从业者 / 支持者",
+    affiliationGhostPrefix: "支持者 或",
     affiliationExamples: [
       "xx 大学",
       "xx 公司",
       "超算队成员",
       "IT 从业者",
-      "支持者",
     ],
     defaultAffiliation: "支持者",
     signatureLabel: "署名：",
@@ -1218,12 +1219,12 @@ const zhHant: Dictionary = {
     sentencePrefix: "我是/我來自",
     sentenceSuffix: "，我發聲支持中國超算隊！",
     affiliationPlaceholder: "xx 大學 / xx 公司 / 超算隊成員 / IT 從業者 / 支持者",
+    affiliationGhostPrefix: "支持者 或",
     affiliationExamples: [
       "xx 大學",
       "xx 公司",
       "超算隊成員",
       "IT 從業者",
-      "支持者",
     ],
     defaultAffiliation: "支持者",
     signatureLabel: "署名：",
@@ -1756,12 +1757,12 @@ const en: Dictionary = {
     sentenceSuffix: ", and I stand in support of the China SCC teams!",
     affiliationPlaceholder:
       "University / Company / SCC Member / IT Engineer / Supporter",
+    affiliationGhostPrefix: "Supporter, or",
     affiliationExamples: [
       "a university",
       "a tech company",
       "an SCC team",
       "the IT / HPC industry",
-      "the open-science community",
     ],
     defaultAffiliation: "Supporter",
     signatureLabel: "Signature:",

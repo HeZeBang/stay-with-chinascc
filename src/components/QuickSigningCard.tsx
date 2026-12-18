@@ -313,17 +313,39 @@ export function QuickSigningCard({ locale, onSigned }: QuickSigningCardProps) {
                   {affiliation.length === 0 && (
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none select-none absolute inset-x-1 top-1/2 truncate text-base sm:text-lg font-normal transition-all duration-300 ${
-                        affiliationFocused
-                          ? "text-[#5c5b61]/30"
-                          : "text-[#5c5b61]/50"
-                      } ${
-                        exampleVisible
-                          ? "opacity-100 -translate-y-1/2"
-                          : "opacity-0 -translate-y-3/4"
-                      }`}
+                      className="pointer-events-none select-none absolute inset-x-1 top-1/2 -translate-y-1/2 flex items-baseline gap-1.5 overflow-hidden whitespace-nowrap text-base sm:text-lg font-normal"
                     >
-                      {examples[exampleIdx % examples.length]}
+                      <span
+                        className={`shrink-0 transition-colors duration-200 ${
+                          affiliationFocused
+                            ? "text-[#5c5b61]/35"
+                            : "text-[#2b2a2e]"
+                        }`}
+                      >
+                        {qs.defaultAffiliation}
+                      </span>
+                      <span
+                        className={`shrink-0 transition-colors duration-200 ${
+                          affiliationFocused
+                            ? "text-[#5c5b61]/35"
+                            : "text-[#5c5b61]/45"
+                        }`}
+                      >
+                        {locale === "en" ? ", or" : "或"}
+                      </span>
+                      <span
+                        className={`truncate transition-all duration-300 ${
+                          affiliationFocused
+                            ? "text-[#5c5b61]/35"
+                            : "text-[#5c5b61]/45"
+                        } ${
+                          exampleVisible
+                            ? "opacity-100 translate-y-0"
+                            : "opacity-0 -translate-y-1.5"
+                        }`}
+                      >
+                        {examples[exampleIdx % examples.length]}
+                      </span>
                     </span>
                   )}
                 </span>
