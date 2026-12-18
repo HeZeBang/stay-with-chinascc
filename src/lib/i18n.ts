@@ -48,6 +48,9 @@ export interface Dictionary {
     namePlaceholder: string;
     emailPlaceholder: string;
     subscribeBtn: string;
+    readLetterBtn: string;
+    signLetterBtn: string;
+    readSupportersBtn: string;
     consentNote: string;
     privacyLink: string;
     readAnnouncement: string;
@@ -204,6 +207,28 @@ export interface Dictionary {
     clearLocalCode: string;
     localClearedNotice: string;
     roles: Record<RoleId, string>;
+  };
+  quickSign: {
+    kicker: string;
+    fullFormLink: string;
+    sentencePrefix: string;
+    sentenceSuffix: string;
+    affiliationPlaceholder: string;
+    affiliationExamples: string[];
+    defaultAffiliation: string;
+    signatureLabel: string;
+    signaturePlaceholder: string;
+    anonymousLabel: string;
+    anonymousNameFallback: string;
+    emailLabel: string;
+    emailPlaceholder: string;
+    noEmailLabel: string;
+    noEmailPlaceholder: string;
+    noEmailCredentialLabel: string;
+    subscribeUpdatesLabel: string;
+    agreeTermsLabel: string;
+    submitBtn: string;
+    submittingBtn: string;
   };
   press: {
     kicker: string;
@@ -403,6 +428,9 @@ const zhHans: Dictionary = {
     namePlaceholder: "姓名",
     emailPlaceholder: "电子邮箱",
     subscribeBtn: "订阅最新进展",
+    readLetterBtn: "阅读公开信",
+    signLetterBtn: "签署公开信",
+    readSupportersBtn: "阅读签署者名录",
     consentNote: "提交订阅即表示同意接收本联名行动的进展邮件，可随时退订。",
     privacyLink: "隐私与撤回",
     readAnnouncement: "阅读公开信全文",
@@ -630,6 +658,35 @@ const zhHans: Dictionary = {
       industry: "超算 / AI 行业工程师",
       supporter: "开放科学支持者",
     },
+  },
+  quickSign: {
+    kicker: "快速签署",
+    fullFormLink: "还有想声援的话语？前往完整表单",
+    sentencePrefix: "我是/我来自",
+    sentenceSuffix: "，我发声支持中国超算队！",
+    affiliationPlaceholder: "xx 大学 / xx 公司 / 超算队成员 / IT 从业者 / 支持者",
+    affiliationExamples: [
+      "xx 大学",
+      "xx 公司",
+      "超算队成员",
+      "IT 从业者",
+      "支持者",
+    ],
+    defaultAffiliation: "支持者",
+    signatureLabel: "署名：",
+    signaturePlaceholder: "请输入您的姓名或常用署名",
+    anonymousLabel: "匿名签署（不公开署名，仅计入总数）",
+    anonymousNameFallback: "匿名支持者",
+    emailLabel: "邮箱：",
+    emailPlaceholder: "you@university.edu（从不公开）",
+    noEmailLabel: "我没有邮箱（免填，自动生成撤回凭证）",
+    noEmailPlaceholder: "免填邮箱，提交后将自动生成撤回凭证",
+    noEmailCredentialLabel: "撤回用凭证标识（替代邮箱）",
+    subscribeUpdatesLabel: "同时订阅活动最新进展",
+    agreeTermsLabel:
+      "我同意本公开信内容，并同意根据隐私声明存储我的签署信息。（必需）",
+    submitBtn: "签署公开信",
+    submittingBtn: "正在提交签名…",
   },
   press: {
     kicker: "事实摘要与转发",
@@ -924,6 +981,9 @@ const zhHant: Dictionary = {
     namePlaceholder: "姓名",
     emailPlaceholder: "電子郵箱",
     subscribeBtn: "訂閱最新進展",
+    readLetterBtn: "閱讀公開信",
+    signLetterBtn: "簽署公開信",
+    readSupportersBtn: "閱讀簽署者名錄",
     consentNote: "提交訂閱即表示同意接收本聯名行動的進展郵件，可隨時退訂。",
     privacyLink: "隱私與撤回",
     readAnnouncement: "閱讀公開信全文",
@@ -1151,6 +1211,35 @@ const zhHant: Dictionary = {
       industry: "超算 / AI 行業工程師",
       supporter: "開放科學支持者",
     },
+  },
+  quickSign: {
+    kicker: "快速簽署",
+    fullFormLink: "還有想聲援的話語？前往完整表單",
+    sentencePrefix: "我是/我來自",
+    sentenceSuffix: "，我發聲支持中國超算隊！",
+    affiliationPlaceholder: "xx 大學 / xx 公司 / 超算隊成員 / IT 從業者 / 支持者",
+    affiliationExamples: [
+      "xx 大學",
+      "xx 公司",
+      "超算隊成員",
+      "IT 從業者",
+      "支持者",
+    ],
+    defaultAffiliation: "支持者",
+    signatureLabel: "署名：",
+    signaturePlaceholder: "請輸入您的姓名或常用署名",
+    anonymousLabel: "匿名簽署（不公開署名，僅計入總數）",
+    anonymousNameFallback: "匿名支持者",
+    emailLabel: "郵箱：",
+    emailPlaceholder: "you@university.edu（從不公開）",
+    noEmailLabel: "我沒有郵箱（免填，自動生成撤回憑證）",
+    noEmailPlaceholder: "免填郵箱，提交後將自動生成撤回憑證",
+    noEmailCredentialLabel: "撤回用憑證標識（替代郵箱）",
+    subscribeUpdatesLabel: "同時訂閱活動最新進展",
+    agreeTermsLabel:
+      "我同意本公開信內容，並同意根據隱私聲明存儲我的簽署信息。（必需）",
+    submitBtn: "簽署公開信",
+    submittingBtn: "正在提交簽名…",
   },
   press: {
     kicker: "事實摘要與轉發",
@@ -1429,6 +1518,9 @@ const en: Dictionary = {
     namePlaceholder: "Name",
     emailPlaceholder: "Email address",
     subscribeBtn: "Subscribe for Updates",
+    readLetterBtn: "Read Open Letter",
+    signLetterBtn: "Sign Open Letter",
+    readSupportersBtn: "View Signatory Directory",
     consentNote: "By subscribing, you agree to receive progress updates on this campaign. Unsubscribe anytime.",
     privacyLink: "Privacy & Withdraw",
     readAnnouncement: "Read Full Open Letter",
@@ -1656,6 +1748,37 @@ const en: Dictionary = {
       industry: "HPC / AI Engineer",
       supporter: "Open-Science Supporter",
     },
+  },
+  quickSign: {
+    kicker: "QUICK SIGN",
+    fullFormLink: "Have more to say in support? Go to the full form",
+    sentencePrefix: "I am / I'm from",
+    sentenceSuffix: ", and I stand in support of the Chinese SCC teams!",
+    affiliationPlaceholder:
+      "University / Company / SCC Member / IT Engineer / Supporter",
+    affiliationExamples: [
+      "a university",
+      "a tech company",
+      "an SCC team",
+      "the IT / HPC industry",
+      "the open-science community",
+    ],
+    defaultAffiliation: "Supporter",
+    signatureLabel: "Signature:",
+    signaturePlaceholder: "Your name or preferred handle",
+    anonymousLabel: "Sign anonymously (hidden from public directory)",
+    anonymousNameFallback: "Anonymous Supporter",
+    emailLabel: "Email:",
+    emailPlaceholder: "you@university.edu (never public)",
+    noEmailLabel: "I don't have an email (auto-generate withdrawal credential)",
+    noEmailPlaceholder:
+      "No email needed; a withdrawal credential will be generated",
+    noEmailCredentialLabel: "Withdrawal Credential ID (replaces email)",
+    subscribeUpdatesLabel: "Also subscribe to campaign updates",
+    agreeTermsLabel:
+      "I agree to this open letter and consent to storing my signature details under the privacy policy. (Required)",
+    submitBtn: "Sign the Open Letter",
+    submittingBtn: "Submitting…",
   },
   press: {
     kicker: "FACTS & SHARING",

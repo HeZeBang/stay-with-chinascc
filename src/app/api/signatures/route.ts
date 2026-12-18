@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { CAMPAIGN_CONFIG, type LevelId, type RoleId } from "@/config/campaign";
 import { createSignature, listPublicSignatures } from "@/lib/db";
@@ -7,6 +8,31 @@ export const dynamic = "force-dynamic";
 const VALID_ROLES = new Set<RoleId>(CAMPAIGN_CONFIG.roles.map((r) => r.id));
 const VALID_LEVELS = new Set<LevelId>(CAMPAIGN_CONFIG.levels.map((l) => l.id));
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const NO_EMAIL_WINDOW_MS = 10 * 60 * 1000;
+const NO_EMAIL_MAX_PER_IP = 5;
+const noEmailRateMap = new Map<string, number[]>();
+
+function getClientIp(request: NextRequest): string {
+  const fwd = request.headers.get("x-forwarded-for");
+  if (fwd) return fwd.split(",")[0]?.trim() || "unknown";
+  return request.headers.get("x-real-ip")?.trim() || "unknown";
+}
+
+function checkNoEmailRateLimit(ip: string): boolean {
+  if (ip === "unknown") return true;
+  const now = Date.now();
+  const recent = (noEmailRateMap.get(ip) ?? []).filter(
+    (t) => now - t < NO_EMAIL_WINDOW_MS
+  );
+  if (recent.length >= NO_EMAIL_MAX_PER_IP) {
+    noEmailRateMap.set(ip, recent);
+    return false;
+  }
+  recent.push(now);
+  noEmailRateMap.set(ip, recent);
+  return true;
+}
 
 export async function GET(request: NextRequest) {
   try {
@@ -64,7 +90,11 @@ export async function POST(request: NextRequest) {
   const record = body as Record<string, unknown>;
   const fullName =
     typeof record.fullName === "string" ? record.fullName.trim() : "";
-  const email = typeof record.email === "string" ? record.email.trim() : "";
+  const noEmail = record.noEmail === true;
+  const rawEmail = typeof record.email === "string" ? record.email.trim() : "";
+  const email = noEmail
+    ? `noemail-${crypto.randomBytes(6).toString("hex")}@local.invalid`
+    : rawEmail;
   const roleRaw = typeof record.role === "string" ? record.role : "supporter";
   const levelRaw = typeof record.level === "string" ? record.level : "";
   const titleOrg =
@@ -86,7 +116,15 @@ export async function POST(request: NextRequest) {
       { status: 400 }
     );
   }
-  if (!EMAIL_RE.test(email) || email.length > 160) {
+  if (noEmail) {
+    const ip = getClientIp(request);
+    if (!checkNoEmailRateLimit(ip)) {
+      return NextResponse.json(
+        { error: "无邮箱签署请求过于频繁，请稍后再试或填写电子邮箱" },
+        { status: 429 }
+      );
+    }
+  } else if (!EMAIL_RE.test(email) || email.length > 160) {
     return NextResponse.json(
       { error: "请输入有效的电子邮箱地址" },
       { status: 400 }
@@ -142,6 +180,7 @@ export async function POST(request: NextRequest) {
         id: created.id,
         status: created.status,
         withdrawalCode: created.withdrawalCode,
+        email,
         createdAt: created.createdAt,
       },
       { status: 201 }

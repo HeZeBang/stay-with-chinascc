@@ -239,7 +239,7 @@ export function Navbar({ locale, onLocaleChange, onShareImage }: NavbarProps) {
             {dict.nav.writeLetter}
           </Link>
           <Link
-            href={`/${q}#sign`}
+            href={`/${q}#quick-sign`}
             className="px-4 py-2 text-xs font-bold bg-[#e2001a] text-white hover:bg-[#c50017] transition-colors rounded-sm whitespace-nowrap"
           >
             {dict.nav.signNow}
@@ -313,7 +313,7 @@ export function Navbar({ locale, onLocaleChange, onShareImage }: NavbarProps) {
               {dict.nav.writeLetter}
             </Link>
             <Link
-              href={`/${q}#sign`}
+              href={`/${q}#quick-sign`}
               onClick={() => setMobileOpen(false)}
               className="flex-1 text-center py-2 text-xs font-bold bg-[#ffcc00] text-[#1f1e22] rounded-sm"
             >
