@@ -1753,7 +1753,7 @@ const en: Dictionary = {
     kicker: "QUICK SIGN",
     fullFormLink: "Have more to say in support? Go to the full form",
     sentencePrefix: "I am / I'm from",
-    sentenceSuffix: ", and I stand in support of the Chinese SCC teams!",
+    sentenceSuffix: ", and I stand in support of the China SCC teams!",
     affiliationPlaceholder:
       "University / Company / SCC Member / IT Engineer / Supporter",
     affiliationExamples: [
