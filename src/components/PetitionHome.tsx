@@ -56,6 +56,16 @@ function formatClock(iso: string, locale: Locale): string {
   });
 }
 
+function renderRichText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={index}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    )
+  );
+}
+
 export function PetitionHome({
   initialLocale,
   initialStats,
@@ -78,6 +88,7 @@ export function PetitionHome({
   const [subError, setSubError] = useState<string | null>(null);
 
   const dict = getDictionary(locale);
+  const latestUpdate = dict.updates.latest;
   const q = `?lang=${locale}`;
 
   const handleLocaleChange = (nextLocale: Locale) => {
@@ -180,15 +191,15 @@ export function PetitionHome({
                 <h2 className="font-display font-extrabold text-3xl sm:text-4xl tracking-tight text-[#111013]">
                   {dict.banner.headline}
                 </h2>
-                <p className="text-sm sm:text-base font-semibold text-[#1f1e22]/90">
-                  {dict.banner.subheadline}
-                </p>
-                <blockquote className="border-l-2 border-[#1f1e22]/40 pl-3.5 text-xs sm:text-sm italic text-[#1f1e22]/85 max-w-xl">
-                  {dict.banner.quote}
-                  <footer className="not-italic font-mono-tech text-[11px] font-bold mt-1">
-                    {dict.banner.quoteAuthor}
-                  </footer>
-                </blockquote>
+                <div>
+                  <a
+                    href="#updates"
+                    className="inline-flex items-center gap-1.5 text-sm sm:text-base font-bold text-[#111013] underline underline-offset-4 decoration-2 hover:text-[#111013]/70 transition-colors"
+                  >
+                    {dict.banner.updateLink}
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </div>
               </div>
 
               <div className="lg:col-span-5 bg-white/15 border border-black/15 p-4 sm:p-5 rounded-sm space-y-3">
@@ -890,56 +901,105 @@ export function PetitionHome({
           id="updates"
           className="scroll-mt-24 py-14 sm:py-16 border-t border-black/10 bg-[#f8f8fa]"
         >
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-5">
-            <div className="space-y-1.5">
-              <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#2b2a2e]">
-                {dict.updates.title}
-              </h2>
-              <p className="text-sm text-[#5c5b61]">{dict.updates.subtitle}</p>
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-10">
+            <article className="bg-white border border-black/10 rounded-sm overflow-hidden shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 bg-[#ffcc00]/20 px-5 sm:px-7 py-3">
+                <span className="font-mono-tech text-[11px] font-bold uppercase tracking-widest text-[#c89600]">
+                  {latestUpdate.kicker}
+                </span>
+                <time
+                  dateTime="2026-12-20"
+                  className="font-mono-tech text-[11px] text-[#5c5b61]"
+                >
+                  {latestUpdate.signDate}
+                </time>
+              </div>
+
+              <div className="p-5 sm:p-7 space-y-4 text-sm sm:text-[15px] leading-relaxed text-[#2b2a2e]">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl leading-tight text-[#2b2a2e] border-l-4 border-[#ffcc00] pl-3">
+                  {latestUpdate.title}
+                </h2>
+                <p>{renderRichText(latestUpdate.salutation)}</p>
+                <p>{latestUpdate.intro}</p>
+                <p>{renderRichText(latestUpdate.lead)}</p>
+                <p>{latestUpdate.listTitle}</p>
+                <ul className="space-y-2.5 bg-[#f4f4f6] border-l-4 border-[#ffcc00] p-4 rounded-sm">
+                  {latestUpdate.highlights.map((item, index) => (
+                    <li key={index} className="flex gap-2">
+                      <span className="text-[#c89600] font-bold shrink-0">•</span>
+                      <span>
+                        <strong>{item.label}</strong>
+                        {locale === "en" ? ": " : "："}
+                        {renderRichText(item.body)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                {latestUpdate.paragraphs.map((paragraph, index) => (
+                  <p key={index}>{renderRichText(paragraph)}</p>
+                ))}
+                <div className="pt-2 border-t border-black/10">
+                  <p className="font-display font-bold text-base text-[#2b2a2e]">
+                    {latestUpdate.signature}
+                  </p>
+                  <p className="text-xs text-[#5c5b61] mt-1">
+                    {latestUpdate.signDate}
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <div className="space-y-5">
+              <div className="space-y-1.5">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl text-[#2b2a2e]">
+                  {dict.updates.title}
+                </h2>
+                <p className="text-sm text-[#5c5b61]">{dict.updates.subtitle}</p>
+              </div>
+
+              <form
+                onSubmit={handleSubscribe}
+                className="grid grid-cols-1 sm:grid-cols-12 gap-3"
+              >
+                <input
+                  type="text"
+                  value={subName}
+                  onChange={(e) => setSubName(e.target.value)}
+                  placeholder={dict.updates.nameLabel}
+                  className="sm:col-span-4 bg-[#f4f4f6] border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
+                />
+                <input
+                  type="email"
+                  required
+                  value={subEmail}
+                  onChange={(e) => setSubEmail(e.target.value)}
+                  placeholder={dict.updates.emailLabel}
+                  className="sm:col-span-5 bg-[#f4f4f6] border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
+                />
+                <button
+                  type="submit"
+                  disabled={subLoading}
+                  className="sm:col-span-3 bg-[#ffcc00] text-[#1f1e22] hover:bg-[#c89600] font-bold text-sm py-2.5 px-4 rounded-sm transition-colors cursor-pointer"
+                >
+                  {subLoading ? dict.updates.submitting : dict.updates.submitBtn}
+                </button>
+              </form>
+
+              {subMessage && (
+                <p className="text-xs font-semibold text-[#c89600]">{subMessage}</p>
+              )}
+              {subError && <p className="text-xs text-red-400">{subError}</p>}
+
+              <p className="text-xs text-[#5c5b61]/80">
+                {dict.updates.consentPrefix}{" "}
+                <Link
+                  href={`/privacy${q}`}
+                  className="underline underline-offset-4 hover:text-[#c89600]"
+                >
+                  {dict.updates.privacyLink}
+                </Link>
+              </p>
             </div>
-
-            <form
-              onSubmit={handleSubscribe}
-              className="grid grid-cols-1 sm:grid-cols-12 gap-3"
-            >
-              <input
-                type="text"
-                value={subName}
-                onChange={(e) => setSubName(e.target.value)}
-                placeholder={dict.updates.nameLabel}
-                className="sm:col-span-4 bg-[#f4f4f6] border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
-              />
-              <input
-                type="email"
-                required
-                value={subEmail}
-                onChange={(e) => setSubEmail(e.target.value)}
-                placeholder={dict.updates.emailLabel}
-                className="sm:col-span-5 bg-[#f4f4f6] border border-black/15 focus:border-[#ffcc00] outline-none px-3.5 py-2.5 text-sm text-[#2b2a2e] rounded-sm"
-              />
-              <button
-                type="submit"
-                disabled={subLoading}
-                className="sm:col-span-3 bg-[#ffcc00] text-[#1f1e22] hover:bg-[#c89600] font-bold text-sm py-2.5 px-4 rounded-sm transition-colors cursor-pointer"
-              >
-                {subLoading ? dict.updates.submitting : dict.updates.submitBtn}
-              </button>
-            </form>
-
-            {subMessage && (
-              <p className="text-xs font-semibold text-[#c89600]">{subMessage}</p>
-            )}
-            {subError && <p className="text-xs text-red-400">{subError}</p>}
-
-            <p className="text-xs text-[#5c5b61]/80">
-              {dict.updates.consentPrefix}{" "}
-              <Link
-                href={`/privacy${q}`}
-                className="underline underline-offset-4 hover:text-[#c89600]"
-              >
-                {dict.updates.privacyLink}
-              </Link>
-            </p>
           </div>
         </section>
 

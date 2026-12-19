@@ -41,19 +41,12 @@ export interface Dictionary {
   banner: {
     badge: string;
     headline: string;
-    subheadline: string;
-    quote: string;
-    quoteAuthor: string;
+    updateLink: string;
     ctaText: string;
-    namePlaceholder: string;
-    emailPlaceholder: string;
     subscribeBtn: string;
     readLetterBtn: string;
     signLetterBtn: string;
     readSupportersBtn: string;
-    consentNote: string;
-    privacyLink: string;
-    readAnnouncement: string;
   };
   hero: {
     headlineLine1: string;
@@ -163,6 +156,18 @@ export interface Dictionary {
     success: string;
     consentPrefix: string;
     privacyLink: string;
+    latest: {
+      kicker: string;
+      title: string;
+      signDate: string;
+      salutation: string;
+      intro: string;
+      lead: string;
+      listTitle: string;
+      highlights: { label: string; body: string }[];
+      paragraphs: string[];
+      signature: string;
+    };
   };
   signForm: {
     sectionTitle: string;
@@ -419,22 +424,14 @@ const zhHans: Dictionary = {
     signNow: "签署信件",
   },
   banner: {
-    badge: "紧急联名",
-    headline: "与中国超算队同在（Stay with ChinaSCC）公开信签署中",
-    subheadline: "超算与科学属于全人类，我们与参赛师生站在一起！",
-    quote:
-      "“将青春献给超算与开放科学的学生们，他们配得上程序正义，而不是无声的偏见与歧视。”",
-    quoteAuthor: "— StayWithChinaSCC 联名发起倡议",
+    badge: "最新进展",
+    headline: "ISC Group 就 ISC 2027 SCC 发来正式致歉回复",
+    updateLink: "前往进展部分查看",
     ctaText: "欢迎全球超算队员、高校教师与科研人员、业界工程师与开放科学支持者联名签署。",
-    namePlaceholder: "姓名",
-    emailPlaceholder: "电子邮箱",
     subscribeBtn: "订阅最新进展",
     readLetterBtn: "阅读公开信",
     signLetterBtn: "签署公开信",
     readSupportersBtn: "阅读签署者名录",
-    consentNote: "提交订阅即表示同意接收本联名行动的进展邮件，可随时退订。",
-    privacyLink: "隐私与撤回",
-    readAnnouncement: "阅读公开信全文",
   },
   hero: {
     headlineLine1: "无数为性能拼搏的学生，值得一个公开的交代。",
@@ -600,6 +597,37 @@ const zhHans: Dictionary = {
     success: "已成功加入进展邮件列表，感谢你的关注与声援。",
     consentPrefix: "提交订阅即表示同意接收本联名行动的进展更新，可随时退订。",
     privacyLink: "隐私与撤回",
+    latest: {
+      kicker: "最新进展 · LATEST UPDATE",
+      title: "ISC Group 就 ISC 2027 SCC 发来正式致歉回复",
+      signDate: "2026 年 12 月 20 日",
+      salutation: "各位关注并订阅 **StayWithChinaSCC** 的朋友：",
+      intro: "大家好。我们向大家同步一条最新确认的重要进展。",
+      lead: "12 月 18 日，经过多方确认，清华大学、中山大学与浙江大学三校（线上）参赛队收到了来自 **ISC Group**（由其传播与数字内容负责人 Nages Sieslack 代表发出）的**正式致歉邮件**，主题为 “ISC apology regarding the ISC 2027 Student Cluster Competition”。",
+      listTitle: "邮件的核心内容大致如下：",
+      highlights: [
+        {
+          label: "正式致歉",
+          body: "ISC Group 代表主办方向三校队员致以诚挚歉意，表示充分理解大家在组队、备赛和提交申请上投入的心血，也理解在庆祝入选仅仅一周后就被突然撤回资格所带来的挫败与困惑。",
+        },
+        {
+          label: "说明原委",
+          body: "ISC Group 强调，ISC 本身是一个保持中立、欢迎所有人的国际会议；但学生超算竞赛（ISC-SCC）是与 **HPC-AI Advisory Council（HPCAC）** 联合主办的。**HPCAC 已通知 ISC Group，基于其对当前美国出口管制法规的评估，无法继续提供参赛所需的计算资源。**",
+        },
+        {
+          label: "未来期许",
+          body: "ISC Group 对这一局面深表遗憾，并希望未来环境能够有所转机，届时能够再次欢迎中国高校回归线上赛道，乃至重返 ISC 现场。",
+        },
+      ],
+      paragraphs: [
+        "ISC Group 主动发出这封措辞罕见坦诚的致歉信，直白披露了背后的运作机制与根本原因，也让整起事件的脉络更加清晰。",
+        "一方面，从字里行间能感受到 ISC Group 的诚意。在面对多方关切后，他们没有选择冷处理或敷衍回避，而是直接向学生致歉，并坦承了联合办赛机制下的现实掣肘。站在一家欧洲中立会展机构的立场上，同样夹在大国科技管制与合作方合规红线的缝隙之中，其处境确实透着某种现实的“身不由己”。",
+        "但另一方面，这无法掩盖本次赛事遴选与合规审查过程仓促、失序的事实，含糊的辞令与单方面的移除着实欠妥。HPCAC 对中国队伍的不合理限制仍然令人无法接受，尽管在当前敏感的局势下也并非意料之外。超算竞赛的初衷本是让全球最热爱底层系统与科学计算的年轻人同台切磋、彼此启发；当算力资源本身成为一道无法跨越的壁垒，受损的不只是中国高校队伍，也是整个国际 HPC 社区本该拥有的开放与纯粹。",
+        "目前，我们仍在进一步梳理和跟进这封回复背后的关键信息，例如是否有针对线下赛队伍的回应以及线上队伍的替代方案的协商进展。只要有新的进展或回应，我们会继续第一时间通过邮件同步给大家。**同时也希望各位朋友也能更多看到国内繁荣的 ASC、PAC、MCC 等超算赛事和 HPCGame、THUSCC 等民间赛事的长足进步——我们相信，国内超算发展的脚步不会因此而停下。**",
+        "衷心感谢每一位愿意花时间关注、转发与发声的朋友。**无论最终结果如何，你们的支持让这段原本冰冷的经历有了温度。**",
+      ],
+      signature: "StayWithChinaSCC 团队",
+    },
   },
   signForm: {
     sectionTitle: "签署公开信",
@@ -972,22 +1000,14 @@ const zhHant: Dictionary = {
     signNow: "簽署信件",
   },
   banner: {
-    badge: "緊急聯名",
-    headline: "與中國超算隊同在（Stay with ChinaSCC）公開信簽署中",
-    subheadline: "超算與科學屬於全人類，我們與參賽師生站在一起！",
-    quote:
-      "「將青春獻給超算與開放科學的學生們，他們配得上程序正義，而不是無聲的偏見與歧視。」",
-    quoteAuthor: "— StayWithChinaSCC 聯名發起倡議",
+    badge: "最新進展",
+    headline: "ISC Group 就 ISC 2027 SCC 發來正式致歉回覆",
+    updateLink: "前往進展部分查看",
     ctaText: "歡迎全球超算隊員、高校教師與科研人員、業界工程師與開放科學支持者聯名簽署。",
-    namePlaceholder: "姓名",
-    emailPlaceholder: "電子郵箱",
     subscribeBtn: "訂閱最新進展",
     readLetterBtn: "閱讀公開信",
     signLetterBtn: "簽署公開信",
     readSupportersBtn: "閱讀簽署者名錄",
-    consentNote: "提交訂閱即表示同意接收本聯名行動的進展郵件，可隨時退訂。",
-    privacyLink: "隱私與撤回",
-    readAnnouncement: "閱讀公開信全文",
   },
   hero: {
     headlineLine1: "無數為性能拼搏的學生，值得一個公開的交代。",
@@ -1153,6 +1173,37 @@ const zhHant: Dictionary = {
     success: "已成功加入進展郵件列表，感謝你的關注與聲援。",
     consentPrefix: "提交訂閱即表示同意接收本聯名行動的進展更新，可隨時退訂。",
     privacyLink: "隱私與撤回",
+    latest: {
+      kicker: "最新進展 · LATEST UPDATE",
+      title: "ISC Group 就 ISC 2027 SCC 發來正式致歉回覆",
+      signDate: "2026 年 12 月 20 日",
+      salutation: "各位關注並訂閱 **StayWithChinaSCC** 的朋友：",
+      intro: "大家好。我們向大家同步一條最新確認的重要進展。",
+      lead: "12 月 18 日，經過多方確認，清華大學、中山大學與浙江大學三校（線上）參賽隊收到了來自 **ISC Group**（由其傳播與數字內容負責人 Nages Sieslack 代表發出）的**正式致歉郵件**，主題為 “ISC apology regarding the ISC 2027 Student Cluster Competition”。",
+      listTitle: "郵件的核心內容大致如下：",
+      highlights: [
+        {
+          label: "正式致歉",
+          body: "ISC Group 代表主辦方向三校隊員致以誠摯歉意，表示充分理解大家在組隊、備賽和提交申請上投入的心血，也理解在慶祝入選僅僅一週後就被突然撤回資格所帶來的挫敗與困惑。",
+        },
+        {
+          label: "說明原委",
+          body: "ISC Group 強調，ISC 本身是一個保持中立、歡迎所有人的國際會議；但學生超算競賽（ISC-SCC）是與 **HPC-AI Advisory Council（HPCAC）** 聯合主辦的。**HPCAC 已通知 ISC Group，基於其對當前美國出口管制法規的評估，無法繼續提供參賽所需的計算資源。**",
+        },
+        {
+          label: "未來期許",
+          body: "ISC Group 對這一局面深表遺憾，並希望未來環境能夠有所轉機，屆時能夠再次歡迎中國高校回歸線上賽道，乃至重返 ISC 現場。",
+        },
+      ],
+      paragraphs: [
+        "ISC Group 主動發出這封措辭罕見坦誠的致歉信，直白披露了背後的運作機制與根本原因，也讓整起事件的脈絡更加清晰。",
+        "一方面，從字裡行間能感受到 ISC Group 的誠意。在面對多方關切後，他們沒有選擇冷處理或敷衍迴避，而是直接向學生致歉，並坦承了聯合辦賽機制下的現實掣肘。站在一家歐洲中立會展機構的立場上，同樣夾在大國科技管制與合作方合規紅線的縫隙之中，其處境確實透著某種現實的「身不由己」。",
+        "但另一方面，這無法掩蓋本次賽事遴選與合規審查過程倉促、失序的事實，含糊的辭令與單方面的移除著實欠妥。HPCAC 對中國隊伍的不合理限制仍然令人無法接受，儘管在當前敏感的局勢下也並非意料之外。超算競賽的初衷本是讓全球最熱愛底層系統與科學計算的年輕人同台切磋、彼此啟發；當算力資源本身成為一道無法跨越的壁壘，受損的不只是中國高校隊伍，也是整個國際 HPC 社區本該擁有的開放與純粹。",
+        "目前，我們仍在進一步梳理和跟進這封回覆背後的關鍵信息，例如是否有針對線下賽隊伍的回應以及線上隊伍的替代方案的協商進展。只要有新的進展或回應，我們會繼續第一時間通過郵件同步給大家。**同時也希望各位朋友也能更多看到國內繁榮的 ASC、PAC、MCC 等超算賽事和 HPCGame、THUSCC 等民間賽事的長足進步——我們相信，國內超算發展的腳步不會因此而停下。**",
+        "衷心感謝每一位願意花時間關注、轉發與發聲的朋友。**無論最終結果如何，你們的支持讓這段原本冰冷的經歷有了溫度。**",
+      ],
+      signature: "StayWithChinaSCC 團隊",
+    },
   },
   signForm: {
     sectionTitle: "簽署公開信",
@@ -1509,22 +1560,14 @@ const en: Dictionary = {
     signNow: "Sign Now",
   },
   banner: {
-    badge: "URGENT PETITION",
-    headline: "Stay with ChinaSCC — Open Letter Now Open for Signatures",
-    subheadline: "Supercomputing and science belong to all humanity. We stand with the competing students and faculty!",
-    quote:
-      "“Students who dedicate their youth to supercomputing and open science deserve due process, not silent bias and discrimination.”",
-    quoteAuthor: "— StayWithChinaSCC Initiative",
+    badge: "LATEST UPDATE",
+    headline: "Formal Apology from ISC Group Regarding ISC 2027 SCC",
+    updateLink: "View the update",
     ctaText: "We welcome SCC competitors, university faculty & researchers, industry engineers, and open-science supporters worldwide to sign.",
-    namePlaceholder: "Name",
-    emailPlaceholder: "Email address",
     subscribeBtn: "Subscribe for Updates",
     readLetterBtn: "Read Open Letter",
     signLetterBtn: "Sign Open Letter",
     readSupportersBtn: "View Signatory Directory",
-    consentNote: "By subscribing, you agree to receive progress updates on this campaign. Unsubscribe anytime.",
-    privacyLink: "Privacy & Withdraw",
-    readAnnouncement: "Read Full Open Letter",
   },
   hero: {
     headlineLine1: "Countless students striving for performance deserve a public explanation.",
@@ -1690,6 +1733,37 @@ const en: Dictionary = {
     success: "Successfully subscribed to campaign updates. Thank you for your support.",
     consentPrefix: "By subscribing, you agree to receive campaign updates. Unsubscribe anytime.",
     privacyLink: "Privacy & Withdraw",
+    latest: {
+      kicker: "LATEST UPDATE",
+      title: "Formal Apology from ISC Group Regarding ISC 2027 SCC",
+      signDate: "December 20, 2026",
+      salutation: "Dear friends and subscribers of StayWithChinaSCC,",
+      intro: "We are writing to share a newly confirmed and important update with you.",
+      lead: "On December 18, as confirmed through multiple sources, the (online) teams from Tsinghua University, Sun Yat-sen University, and Zhejiang University received a formal apology email from ISC Group (sent on its behalf by Nages Sieslack, Head of Communications and Digital Content), titled “ISC apology regarding the ISC 2027 Student Cluster Competition.”",
+      listTitle: "The email conveys three main points:",
+      highlights: [
+        {
+          label: "Formal Apology",
+          body: "On behalf of the conference organizer, ISC Group sincerely apologized to the three teams, acknowledging the effort they invested in preparing and applying, as well as the frustration and confusion caused by having their selection withdrawn just one week after it was celebrated.",
+        },
+        {
+          label: "Explanation of the Cause",
+          body: "ISC Group emphasized that ISC itself is a neutral conference that welcomes everyone, but noted that the Student Cluster Competition (ISC-SCC) is jointly organized with the HPC-AI Advisory Council (HPCAC). **HPCAC informed ISC Group that, based on its assessment of current U.S. export control regulations, it can no longer provide the computing resources required for the teams' participation.**",
+        },
+        {
+          label: "Hope for the Future",
+          body: "ISC Group expressed deep regret over the situation and stated its hope that circumstances will change in the future so that it can once again welcome Chinese universities to the online competition, or even host them on-site at ISC.",
+        },
+      ],
+      paragraphs: [
+        "ISC Group's decision to proactively send such a remarkably candid apology—openly laying out the joint operational structure and the underlying cause—makes the full picture of this incident much clearer.",
+        "On one hand, ISC Group's sincerity is evident between the lines. Faced with widespread concern, they chose not to ignore or brush aside the issue, but instead apologized directly to the students and acknowledged the real-world constraints of co-organizing the event. From the standpoint of a neutral European conference organizer caught between major-power export controls and a partner organization's compliance boundaries, their position reflects circumstances largely beyond their control.",
+        "On the other hand, this does not excuse the hasty and disorganized nature of the selection and compliance review process—the vague communication and unilateral removal were plainly improper. HPCAC's unreasonable restrictions on Chinese student teams remain unacceptable, even if not entirely unexpected in today's sensitive climate. Student cluster competitions were created to bring together young people from around the world who share a passion for systems and scientific computing to learn from and challenge one another. When access to computing resources itself becomes an insurmountable barrier, the loss is not borne by Chinese teams alone, but by the openness and spirit of the entire international HPC community.",
+        "We are continuing to look into and follow up on key details behind this response, including whether there has been any response regarding on-site teams and any progress on alternative arrangements for the online teams. We will share further updates with you promptly as soon as new information emerges. At the same time, we hope everyone will also take note of the thriving progress of domestic supercomputing competitions in China—including major events like ASC, PAC, and MCC, as well as community-driven contests such as HPCGame and THUSCC. We firmly believe that the momentum of China's HPC community will not be slowed by this setback.",
+        "Thank you sincerely to everyone who has taken the time to follow, share, and speak up. **Regardless of the final outcome, your support has brought warmth to an otherwise disheartening experience.**",
+      ],
+      signature: "The StayWithChinaSCC Team",
+    },
   },
   signForm: {
     sectionTitle: "Sign the Open Letter",
